@@ -4,9 +4,9 @@
 |---|---|---|
 | Confusion matrix | The 2 x 2 table of true positives, false positives, true negatives and false negatives that results from applying a threshold to a classifier's scores. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Decision threshold | The score above which a case is predicted positive; moving it trades false alarms against misses. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
-| Sensitivity (recall, true positive rate) | The share of actual positives that are flagged, TP / (TP + FN) = P(S > t \\\\| positive). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
+| Sensitivity (recall, true positive rate) | The share of actual positives that are flagged, TP / (TP + FN) = P(S > t \\\\\| positive). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Specificity | The share of actual negatives that are correctly passed, TN / (TN + FP) = 1 - false positive rate. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
-| False positive rate | The share of actual negatives that are flagged, FP / (FP + TN) = P(S > t \\\\| negative). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
+| False positive rate | The share of actual negatives that are flagged, FP / (FP + TN) = P(S > t \\\\\| negative). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Precision (positive predictive value) | The share of flagged cases that are truly positive, TP / (TP + FP); it depends on the prevalence. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Prevalence (base rate) | The share of positive cases in the population being scored; it changes precision and accuracy but not recall or the false positive rate. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Separability d-prime | The distance between the mean scores of positives and negatives in units of their standard deviation; larger values mean less overlap. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
@@ -34,3 +34,11 @@
 | Marginal precision | The probability that the last (K-th) alert is a true positive; it should equal the break-even cost ratio at the best K. | [10_04](html/10_04_thresholds_and_costs.html) |
 | Neyman-Pearson rule | Choose the most sensitive threshold whose false positive rate stays below a fixed budget alpha. | [10_04](html/10_04_thresholds_and_costs.html) |
 | Regret of a threshold | The extra expected cost of a threshold compared with the best one for the current prevalence and costs. | [10_04](html/10_04_thresholds_and_costs.html) |
+| Base-rate fallacy | Judging how likely a hypothesis is from a test result while ignoring how common the condition is (the prior). | [10_05](html/10_05_base_rate_fallacy.html) |
+| Positive likelihood ratio | TPR / FPR: the factor by which a positive result multiplies the odds of the condition. | [10_05](html/10_05_base_rate_fallacy.html) |
+| Negative likelihood ratio | (1 - TPR) / (1 - FPR): the factor by which a negative result multiplies the odds of the condition. | [10_05](html/10_05_base_rate_fallacy.html) |
+| Natural frequencies | Counts of people in each cell of the confusion matrix for a concrete population, used to make Bayes' rule intuitive. | [10_05](html/10_05_base_rate_fallacy.html) |
+| Prosecutor's fallacy | Confusing P(evidence \| innocent) with P(innocent \| evidence); the second depends on the prior. | [10_05](html/10_05_base_rate_fallacy.html) |
+| False discovery rate (FDR) | The share of positive findings that are false: alpha (1 - pi) / (alpha (1 - pi) + power pi). | [10_05](html/10_05_base_rate_fallacy.html) |
+| Conditional independence of tests | The condition under which likelihood ratios of repeated tests multiply: given the true state, the errors of the tests are independent. | [10_05](html/10_05_base_rate_fallacy.html) |
+| Number needed to screen | Positive screens that must be followed up per true case found, equal to 1 / PPV. | [10_05](html/10_05_base_rate_fallacy.html) |

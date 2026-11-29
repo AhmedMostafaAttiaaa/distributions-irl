@@ -4,9 +4,9 @@
 |---|---|---|
 | Confusion matrix | The 2 x 2 table of true positives, false positives, true negatives and false negatives that results from applying a threshold to a classifier's scores. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Decision threshold | The score above which a case is predicted positive; moving it trades false alarms against misses. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
-| Sensitivity (recall, true positive rate) | The share of actual positives that are flagged, TP / (TP + FN) = P(S > t \\\| positive). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
+| Sensitivity (recall, true positive rate) | The share of actual positives that are flagged, TP / (TP + FN) = P(S > t \\\\| positive). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Specificity | The share of actual negatives that are correctly passed, TN / (TN + FP) = 1 - false positive rate. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
-| False positive rate | The share of actual negatives that are flagged, FP / (FP + TN) = P(S > t \\\| negative). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
+| False positive rate | The share of actual negatives that are flagged, FP / (FP + TN) = P(S > t \\\\| negative). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Precision (positive predictive value) | The share of flagged cases that are truly positive, TP / (TP + FP); it depends on the prevalence. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Prevalence (base rate) | The share of positive cases in the population being scored; it changes precision and accuracy but not recall or the false positive rate. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Separability d-prime | The distance between the mean scores of positives and negatives in units of their standard deviation; larger values mean less overlap. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
@@ -26,3 +26,11 @@
 | Average precision | The step-wise area under the precision-recall curve; its chance level equals the prevalence. | [10_03](html/10_03_roc_auc_pr_curves.html) |
 | Partial AUC | The area under the ROC curve up to a small false positive rate, used when only strict thresholds are affordable. | [10_03](html/10_03_roc_auc_pr_curves.html) |
 | Mann-Whitney U statistic | The count of (positive, negative) pairs in which the positive scores higher; U / (n1 n0) is the AUC. | [10_03](html/10_03_roc_auc_pr_curves.html) |
+| Expected cost of a threshold | c_FP (1 - pi) FPR + c_FN pi (1 - TPR): the average cost per case of the decisions a threshold produces. | [10_04](html/10_04_thresholds_and_costs.html) |
+| Cost ratio | The cost of a missed positive divided by the cost of a false alarm; only the ratio matters for the optimal threshold. | [10_04](html/10_04_thresholds_and_costs.html) |
+| Cost-optimal threshold | Flag a case when its posterior probability exceeds c_FP / (c_FP + c_FN), or when its likelihood ratio exceeds c_FP (1 - pi) / (c_FN pi). | [10_04](html/10_04_thresholds_and_costs.html) |
+| Iso-cost line | A line of slope c_FP (1 - pi) / (c_FN pi) in ROC space; the best operating point is where it touches the ROC curve. | [10_04](html/10_04_thresholds_and_costs.html) |
+| Capacity constraint | A limit on the number of alerts that can be handled; the rule is to flag the K highest scores. | [10_04](html/10_04_thresholds_and_costs.html) |
+| Marginal precision | The probability that the last (K-th) alert is a true positive; it should equal the break-even cost ratio at the best K. | [10_04](html/10_04_thresholds_and_costs.html) |
+| Neyman-Pearson rule | Choose the most sensitive threshold whose false positive rate stays below a fixed budget alpha. | [10_04](html/10_04_thresholds_and_costs.html) |
+| Regret of a threshold | The extra expected cost of a threshold compared with the best one for the current prevalence and costs. | [10_04](html/10_04_thresholds_and_costs.html) |

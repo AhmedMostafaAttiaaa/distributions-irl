@@ -14,3 +14,10 @@
 | Kolmogorov-Smirnov statistic | The largest gap between the empirical CDF and a model CDF. | [11_02](html/11_02_fitting_distributions.html) |
 | Parametric bootstrap goodness-of-fit test | A p-value obtained by simulating from the fitted model, refitting each sample and comparing the test statistics. | [11_02](html/11_02_fitting_distributions.html) |
 | Lilliefors problem | Classical KS p-values are too large when the parameters were estimated from the same data. | [11_02](html/11_02_fitting_distributions.html) |
+| Box-Cox transformation | A family of power transformations of positive data, (y^lambda - 1)/lambda, equal to ln y at lambda 0. | [11_03](html/11_03_transformations.html) |
+| Yeo-Johnson transformation | A power transformation like Box-Cox that also handles zeros and negative values. | [11_03](html/11_03_transformations.html) |
+| Profile likelihood | The likelihood maximised over the other parameters, viewed as a function of one parameter. | [11_03](html/11_03_transformations.html) |
+| Jacobian term | The derivative factor that appears in a density or likelihood when a variable is transformed. | [11_03](html/11_03_transformations.html) |
+| Back-transformation bias | The error from applying the inverse transformation to a mean on the transformed scale, which does not give the mean. | [11_03](html/11_03_transformations.html) |
+| Smearing estimator | Duan's estimate of the mean on the original scale: average the back-transformed fitted value plus each residual. | [11_03](html/11_03_transformations.html) |
+| Variance-stabilising transformation | A transformation that makes the variance roughly constant across different means, such as the square root for counts. | [11_03](html/11_03_transformations.html) |

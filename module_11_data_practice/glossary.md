@@ -8,3 +8,9 @@
 | Violin plot | A mirrored kernel density estimate drawn for each group, showing shape and modes. | [11_01](html/11_01_eda_distributions.html) |
 | Box-plot fences | The limits 1.5 interquartile ranges beyond the quartiles; points outside are drawn individually. | [11_01](html/11_01_eda_distributions.html) |
 | Robust statistic | A summary such as the median or IQR that changes little when a few observations are extreme. | [11_01](html/11_01_eda_distributions.html) |
+| Akaike information criterion (AIC) | 2k minus twice the maximised log-likelihood; lower is better for prediction. | [11_02](html/11_02_fitting_distributions.html) |
+| Bayesian information criterion (BIC) | k ln n minus twice the maximised log-likelihood; penalises parameters more as the sample grows. | [11_02](html/11_02_fitting_distributions.html) |
+| Akaike weights | AIC differences turned into relative support that sums to one over the candidate models. | [11_02](html/11_02_fitting_distributions.html) |
+| Kolmogorov-Smirnov statistic | The largest gap between the empirical CDF and a model CDF. | [11_02](html/11_02_fitting_distributions.html) |
+| Parametric bootstrap goodness-of-fit test | A p-value obtained by simulating from the fitted model, refitting each sample and comparing the test statistics. | [11_02](html/11_02_fitting_distributions.html) |
+| Lilliefors problem | Classical KS p-values are too large when the parameters were estimated from the same data. | [11_02](html/11_02_fitting_distributions.html) |

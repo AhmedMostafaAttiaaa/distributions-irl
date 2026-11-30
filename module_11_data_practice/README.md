@@ -1,0 +1,26 @@
+# Module 11: Data science in practice
+
+Distributions at work on real tasks: exploring data, choosing and fitting a distribution, transforming skewed variables, and later outliers, drift, class imbalance, survival analysis, queueing and synthetic data.
+
+## Lessons
+
+| Lesson | Notebook | Interactive page | Status |
+|---|---|---|---|
+
+## Contents of the folders
+
+- `notebooks/`: the lessons (executed, with outputs).
+- `html/`: the interactive pages (calculators, simulators, 3D views).
+- `figures/`: PNG exports of every notebook figure, in notebook order.
+- `data/`: see its README.
+
+## How to open
+
+- Notebooks: open in VS Code or JupyterLab (run from the `notebooks/` folder; they import `common/style.py` from the repo root).
+- Pages: double-click the HTML file (internet needed for KaTeX and 3D).
+
+## Decisions
+
+- Every method is written in NumPy and SciPy and checked by simulation; each lesson has several worked examples with numbers, 2D and 3D figures and an interactive page.
+- Real data are reused from earlier modules where possible (restaurant tips, football results, mobile game retention).
+- Prerequisites: Modules 02 (continuous distributions), 05 (sampling and the bootstrap) and 06 (estimation and tests).

@@ -7,6 +7,7 @@ Distributions at work on real tasks: exploring data, choosing and fitting a dist
 | Lesson | Notebook | Interactive page | Status |
 |---|---|---|---|
 | 11_01 Exploratory analysis of distributions | [notebook](notebooks/11_01_eda_distributions.ipynb) | [page](html/11_01_eda_distributions.html) | done |
+| 11_02 Fitting distributions | [notebook](notebooks/11_02_fitting_distributions.ipynb) | [page](html/11_02_fitting_distributions.html) | done |
 
 ## Contents of the folders
 

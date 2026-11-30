@@ -13,6 +13,7 @@ How to judge a classifier or a regression model honestly: the two overlapping sc
 | 10_05 The base-rate fallacy | [notebook](notebooks/10_05_base_rate_fallacy.ipynb) | [page](html/10_05_base_rate_fallacy.html) | done |
 | 10_06 Calibration | [notebook](notebooks/10_06_calibration.ipynb) | [page](html/10_06_calibration.html) | done |
 | 10_07 The multiclass confusion matrix | [notebook](notebooks/10_07_multiclass_confusion_matrix.ipynb) | [page](html/10_07_multiclass_confusion_matrix.html) | done |
+| 10_08 Regression residual diagnostics | [notebook](notebooks/10_08_regression_residual_diagnostics.ipynb) | [page](html/10_08_regression_residual_diagnostics.html) | done |
 
 ## Contents of the folders
 

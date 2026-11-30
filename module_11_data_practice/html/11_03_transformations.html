@@ -535,7 +535,7 @@ function main() {
   function e() {
     const mu = num("mu"), sg = Math.max(0, num("sg")), n = Math.max(1, num("nc")), med = Math.exp(mu), mn = Math.exp(mu + sg * sg / 2);
     boxOut({ "median e^mu": med, "mean e^(mu + sigma^2/2)": mn, "factor": mn / med, "naive total": (n * med).toFixed(0), "correct total": (n * mn).toFixed(0), "naive error (%)": 100 * (med / mn - 1) }, "eOut");
-    const ss = linspace(0, 2, 100); drawChart(el("eChart"), { title: "Error of the naive total (%)", xlabel: "sigma", ylabel: "percent", xrange: [0, 2], series: [{ kind: "line", xs: ss, ys: ss.map(x => 100 * (Math.exp(-x * x / 2) - 1)), color: "var(--main)", label: "naive - correct" }, { kind: "points", xs: [Math.min(sg, 2)], ys: [100 * (Math.exp(-Math.min(sg, 2) ** 2 / 2) - 1)], color: "var(--highlight)", label: "your sigma" }] });
+    const ss = linspace(0, 2, 100); drawChart(el("eChart"), { title: "Error of the naive total (%)", xlabel: "sigma", ylabel: "percent", xrange: [0, 2], series: [{ kind: "line", xs: ss, ys: ss.map(x => 100 * (Math.exp(-x * x / 2) - 1)), color: "var(--main)", label: "naive - correct" }, { kind: "points", xs: [Math.min(sg, 2)], ys: [100 * (Math.exp(-(Math.min(sg, 2) ** 2) / 2) - 1)], color: "var(--highlight)", label: "your sigma" }] });
   }
   for (const id of ["mu", "sg", "nc"]) el(id).addEventListener("input", e); e();
   const ys = linspace(0.1, 6, 50), ls = linspace(-1, 2, 40);

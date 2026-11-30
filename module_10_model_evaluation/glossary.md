@@ -4,9 +4,9 @@
 |---|---|---|
 | Confusion matrix | The 2 x 2 table of true positives, false positives, true negatives and false negatives that results from applying a threshold to a classifier's scores. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Decision threshold | The score above which a case is predicted positive; moving it trades false alarms against misses. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
-| Sensitivity (recall, true positive rate) | The share of actual positives that are flagged, TP / (TP + FN) = P(S > t \\\\\\\| positive). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
+| Sensitivity (recall, true positive rate) | The share of actual positives that are flagged, TP / (TP + FN) = P(S > t \\\\\\\\| positive). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Specificity | The share of actual negatives that are correctly passed, TN / (TN + FP) = 1 - false positive rate. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
-| False positive rate | The share of actual negatives that are flagged, FP / (FP + TN) = P(S > t \\\\\\\| negative). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
+| False positive rate | The share of actual negatives that are flagged, FP / (FP + TN) = P(S > t \\\\\\\\| negative). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Precision (positive predictive value) | The share of flagged cases that are truly positive, TP / (TP + FP); it depends on the prevalence. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Prevalence (base rate) | The share of positive cases in the population being scored; it changes precision and accuracy but not recall or the false positive rate. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Separability d-prime | The distance between the mean scores of positives and negatives in units of their standard deviation; larger values mean less overlap. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
@@ -38,7 +38,7 @@
 | Positive likelihood ratio | TPR / FPR: the factor by which a positive result multiplies the odds of the condition. | [10_05](html/10_05_base_rate_fallacy.html) |
 | Negative likelihood ratio | (1 - TPR) / (1 - FPR): the factor by which a negative result multiplies the odds of the condition. | [10_05](html/10_05_base_rate_fallacy.html) |
 | Natural frequencies | Counts of people in each cell of the confusion matrix for a concrete population, used to make Bayes' rule intuitive. | [10_05](html/10_05_base_rate_fallacy.html) |
-| Prosecutor's fallacy | Confusing P(evidence \\\| innocent) with P(innocent \\\| evidence); the second depends on the prior. | [10_05](html/10_05_base_rate_fallacy.html) |
+| Prosecutor's fallacy | Confusing P(evidence \\\\| innocent) with P(innocent \\\\| evidence); the second depends on the prior. | [10_05](html/10_05_base_rate_fallacy.html) |
 | False discovery rate (FDR) | The share of positive findings that are false: alpha (1 - pi) / (alpha (1 - pi) + power pi). | [10_05](html/10_05_base_rate_fallacy.html) |
 | Conditional independence of tests | The condition under which likelihood ratios of repeated tests multiply: given the true state, the errors of the tests are independent. | [10_05](html/10_05_base_rate_fallacy.html) |
 | Number needed to screen | Positive screens that must be followed up per true case found, equal to 1 / PPV. | [10_05](html/10_05_base_rate_fallacy.html) |
@@ -58,3 +58,11 @@
 | Micro average | A metric computed from the pooled one-vs-rest counts; for single-label classification it equals accuracy. | [10_07](html/10_07_multiclass_confusion_matrix.html) |
 | Multiclass MCC | The correlation between one-hot encoded truth and prediction; 1 for perfect and about 0 for unrelated predictions. | [10_07](html/10_07_multiclass_confusion_matrix.html) |
 | Cost matrix | A table giving the cost of predicting class j when the truth is class i, used to choose the label with the smallest expected cost. | [10_07](html/10_07_multiclass_confusion_matrix.html) |
+| Residual | The observed value minus the value fitted by the model. | [10_08](html/10_08_regression_residual_diagnostics.html) |
+| RMSE and MAE | The root mean squared and the mean absolute error; the first is sensitive to large errors and suits the mean, the second suits the median. | [10_08](html/10_08_regression_residual_diagnostics.html) |
+| Heteroscedasticity | Error variance that changes with the inputs or the fitted value. | [10_08](html/10_08_regression_residual_diagnostics.html) |
+| Q-Q plot | A plot of sample quantiles against reference quantiles; points off the line show a different distribution shape. | [10_08](html/10_08_regression_residual_diagnostics.html) |
+| Leverage | The diagonal of the hat matrix: how strongly an observation's inputs pull the fit towards it. | [10_08](html/10_08_regression_residual_diagnostics.html) |
+| Cook's distance | A measure of how much the fitted values change when one observation is removed. | [10_08](html/10_08_regression_residual_diagnostics.html) |
+| Durbin-Watson statistic | A test statistic for first-order autocorrelation of residuals, about 2(1 - rho); 2 means none. | [10_08](html/10_08_regression_residual_diagnostics.html) |
+| Prediction interval | A range that should contain a new observation with a stated probability. | [10_08](html/10_08_regression_residual_diagnostics.html) |

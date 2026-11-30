@@ -4,9 +4,9 @@
 |---|---|---|
 | Confusion matrix | The 2 x 2 table of true positives, false positives, true negatives and false negatives that results from applying a threshold to a classifier's scores. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Decision threshold | The score above which a case is predicted positive; moving it trades false alarms against misses. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
-| Sensitivity (recall, true positive rate) | The share of actual positives that are flagged, TP / (TP + FN) = P(S > t \\\\\| positive). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
+| Sensitivity (recall, true positive rate) | The share of actual positives that are flagged, TP / (TP + FN) = P(S > t \\\\\\| positive). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Specificity | The share of actual negatives that are correctly passed, TN / (TN + FP) = 1 - false positive rate. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
-| False positive rate | The share of actual negatives that are flagged, FP / (FP + TN) = P(S > t \\\\\| negative). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
+| False positive rate | The share of actual negatives that are flagged, FP / (FP + TN) = P(S > t \\\\\\| negative). | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Precision (positive predictive value) | The share of flagged cases that are truly positive, TP / (TP + FP); it depends on the prevalence. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Prevalence (base rate) | The share of positive cases in the population being scored; it changes precision and accuracy but not recall or the false positive rate. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
 | Separability d-prime | The distance between the mean scores of positives and negatives in units of their standard deviation; larger values mean less overlap. | [10_01](html/10_01_confusion_matrix_from_distributions.html) |
@@ -38,7 +38,17 @@
 | Positive likelihood ratio | TPR / FPR: the factor by which a positive result multiplies the odds of the condition. | [10_05](html/10_05_base_rate_fallacy.html) |
 | Negative likelihood ratio | (1 - TPR) / (1 - FPR): the factor by which a negative result multiplies the odds of the condition. | [10_05](html/10_05_base_rate_fallacy.html) |
 | Natural frequencies | Counts of people in each cell of the confusion matrix for a concrete population, used to make Bayes' rule intuitive. | [10_05](html/10_05_base_rate_fallacy.html) |
-| Prosecutor's fallacy | Confusing P(evidence \| innocent) with P(innocent \| evidence); the second depends on the prior. | [10_05](html/10_05_base_rate_fallacy.html) |
+| Prosecutor's fallacy | Confusing P(evidence \\| innocent) with P(innocent \\| evidence); the second depends on the prior. | [10_05](html/10_05_base_rate_fallacy.html) |
 | False discovery rate (FDR) | The share of positive findings that are false: alpha (1 - pi) / (alpha (1 - pi) + power pi). | [10_05](html/10_05_base_rate_fallacy.html) |
 | Conditional independence of tests | The condition under which likelihood ratios of repeated tests multiply: given the true state, the errors of the tests are independent. | [10_05](html/10_05_base_rate_fallacy.html) |
 | Number needed to screen | Positive screens that must be followed up per true case found, equal to 1 / PPV. | [10_05](html/10_05_base_rate_fallacy.html) |
+| Calibration | A probabilistic forecaster is calibrated if, among cases given probability p, a share p are positive. | [10_06](html/10_06_calibration.html) |
+| Reliability diagram | A plot of mean forecast against observed frequency in bins of the forecast; calibrated models lie on the diagonal. | [10_06](html/10_06_calibration.html) |
+| Expected calibration error (ECE) | The bin-weighted average gap between the observed frequency and the mean forecast; noisy and biased upward on small samples. | [10_06](html/10_06_calibration.html) |
+| Brier score | The mean squared difference between the forecast probability and the 0/1 outcome; a proper scoring rule. | [10_06](html/10_06_calibration.html) |
+| Log loss | The negative mean log-likelihood of the outcomes under the forecast probabilities (cross-entropy); a proper scoring rule that punishes confident errors. | [10_06](html/10_06_calibration.html) |
+| Proper scoring rule | A score whose expected value is optimised only by reporting the true probability. | [10_06](html/10_06_calibration.html) |
+| Murphy decomposition | Brier score = reliability - resolution + uncertainty. | [10_06](html/10_06_calibration.html) |
+| Temperature scaling | Recalibration of a classifier by dividing its logits by one fitted constant T; it does not change the ranking. | [10_06](html/10_06_calibration.html) |
+| Platt scaling | Recalibration by logistic regression of the outcome on the model's score, sigma(a z + b). | [10_06](html/10_06_calibration.html) |
+| Isotonic regression | A non-parametric monotone recalibration fitted by the pool-adjacent-violators algorithm. | [10_06](html/10_06_calibration.html) |

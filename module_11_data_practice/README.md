@@ -11,6 +11,7 @@ Distributions at work on real tasks: exploring data, choosing and fitting a dist
 | 11_03 Transformations: log, Box-Cox and Yeo-Johnson | [notebook](notebooks/11_03_transformations.ipynb) | [page](html/11_03_transformations.html) | done |
 | 11_04 Outliers and heavy tails | [notebook](notebooks/11_04_outliers_heavy_tails.ipynb) | [page](html/11_04_outliers_heavy_tails.html) | done |
 | 11_05 Data drift | [notebook](notebooks/11_05_data_drift.ipynb) | [page](html/11_05_data_drift.html) | done |
+| 11_06 Class imbalance | [notebook](notebooks/11_06_class_imbalance.ipynb) | [page](html/11_06_class_imbalance.html) | done |
 
 ## Contents of the folders
 

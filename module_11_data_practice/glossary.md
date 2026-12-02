@@ -37,4 +37,11 @@
 | Two-sample KS test | A test comparing two samples through the largest gap between their empirical CDFs. | [11_05](html/11_05_data_drift.html) |
 | Domain classifier | A model trained to tell reference rows from current rows; an AUC above 0.5 signals drift and its coefficients show where. | [11_05](html/11_05_data_drift.html) |
 | Importance weight | The ratio of current to reference density, used to re-weight reference data so it resembles the current population. | [11_05](html/11_05_data_drift.html) |
-| Jeffreys divergence | The sum of the two KL divergences between a pair of distributions, KL(p\|\|q) + KL(q\|\|p). | [11_05](html/11_05_data_drift.html) |
+| Jeffreys divergence | The sum of the two KL divergences between a pair of distributions, KL(p\\|\\|q) + KL(q\\|\\|p). | [11_05](html/11_05_data_drift.html) |
+| Class imbalance | A situation where one class, usually the one of interest, is much rarer than the other. | [11_06](html/11_06_class_imbalance.html) |
+| Undersampling | Training on all positives and only a random share of the negatives. | [11_06](html/11_06_class_imbalance.html) |
+| Oversampling | Repeating positive cases in the training set to increase their weight. | [11_06](html/11_06_class_imbalance.html) |
+| SMOTE | Synthetic minority oversampling: new positive cases created by interpolating between a positive case and one of its nearest positive neighbours. | [11_06](html/11_06_class_imbalance.html) |
+| Class weights | Factors in the loss that make errors on one class count more, equivalent to repeating its cases. | [11_06](html/11_06_class_imbalance.html) |
+| Prior correction | Adjusting the logit of a model's output by the log ratio of true to training odds so that probabilities match the deployment prevalence. | [11_06](html/11_06_class_imbalance.html) |
+| Average precision (rare events) | The area under the precision-recall curve; its chance level is the prevalence, so it is more informative than AUC for rare classes. | [11_06](html/11_06_class_imbalance.html) |

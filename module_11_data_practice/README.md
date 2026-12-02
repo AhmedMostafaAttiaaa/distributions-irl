@@ -10,6 +10,7 @@ Distributions at work on real tasks: exploring data, choosing and fitting a dist
 | 11_02 Fitting distributions | [notebook](notebooks/11_02_fitting_distributions.ipynb) | [page](html/11_02_fitting_distributions.html) | done |
 | 11_03 Transformations: log, Box-Cox and Yeo-Johnson | [notebook](notebooks/11_03_transformations.ipynb) | [page](html/11_03_transformations.html) | done |
 | 11_04 Outliers and heavy tails | [notebook](notebooks/11_04_outliers_heavy_tails.ipynb) | [page](html/11_04_outliers_heavy_tails.html) | done |
+| 11_05 Data drift | [notebook](notebooks/11_05_data_drift.ipynb) | [page](html/11_05_data_drift.html) | done |
 
 ## Contents of the folders
 

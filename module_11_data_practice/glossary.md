@@ -30,3 +30,11 @@
 | Winsorised mean | A mean after clamping the lowest and highest shares of the data to the quantile limits. | [11_04](html/11_04_outliers_heavy_tails.html) |
 | Huber M-estimator | A location estimator that treats small deviations like the mean and large ones like the median, with 95% efficiency at the normal. | [11_04](html/11_04_outliers_heavy_tails.html) |
 | Breakdown point | The largest share of contaminated data an estimator can tolerate before it can be moved arbitrarily; 50% for the median. | [11_04](html/11_04_outliers_heavy_tails.html) |
+| Data drift | A change in the distribution of a model's inputs, outputs or labels between a reference period and the current period. | [11_05](html/11_05_data_drift.html) |
+| Covariate shift | A change in the input distribution P(x) while the relationship P(y given x) stays the same. | [11_05](html/11_05_data_drift.html) |
+| Concept shift | A change in the relationship between inputs and target, P(y given x). | [11_05](html/11_05_data_drift.html) |
+| Population Stability Index (PSI) | The sum over bins of (current share - reference share) times the log of their ratio; a symmetrised KL divergence of binned distributions. | [11_05](html/11_05_data_drift.html) |
+| Two-sample KS test | A test comparing two samples through the largest gap between their empirical CDFs. | [11_05](html/11_05_data_drift.html) |
+| Domain classifier | A model trained to tell reference rows from current rows; an AUC above 0.5 signals drift and its coefficients show where. | [11_05](html/11_05_data_drift.html) |
+| Importance weight | The ratio of current to reference density, used to re-weight reference data so it resembles the current population. | [11_05](html/11_05_data_drift.html) |
+| Jeffreys divergence | The sum of the two KL divergences between a pair of distributions, KL(p\|\|q) + KL(q\|\|p). | [11_05](html/11_05_data_drift.html) |

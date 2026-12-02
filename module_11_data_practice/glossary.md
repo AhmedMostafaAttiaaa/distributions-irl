@@ -21,3 +21,12 @@
 | Back-transformation bias | The error from applying the inverse transformation to a mean on the transformed scale, which does not give the mean. | [11_03](html/11_03_transformations.html) |
 | Smearing estimator | Duan's estimate of the mean on the original scale: average the back-transformed fitted value plus each residual. | [11_03](html/11_03_transformations.html) |
 | Variance-stabilising transformation | A transformation that makes the variance roughly constant across different means, such as the square root for counts. | [11_03](html/11_03_transformations.html) |
+| Outlier | An observation that does not belong to the process being modelled, such as a typo or a bot order. | [11_04](html/11_04_outliers_heavy_tails.html) |
+| Heavy tail | A distribution whose upper tail decays like a power, so that extreme values keep occurring and can dominate sums. | [11_04](html/11_04_outliers_heavy_tails.html) |
+| Masking | An outlier inflating the mean and SD so much that z-score rules fail to flag it. | [11_04](html/11_04_outliers_heavy_tails.html) |
+| Median absolute deviation (MAD) | The median of absolute deviations from the median; scaled by 1.4826 it estimates the standard deviation robustly. | [11_04](html/11_04_outliers_heavy_tails.html) |
+| Modified z-score | 0.6745 times the deviation from the median divided by the MAD; values above 3.5 are flagged. | [11_04](html/11_04_outliers_heavy_tails.html) |
+| Hill estimator | An estimator of the tail index of a power law from the largest k order statistics. | [11_04](html/11_04_outliers_heavy_tails.html) |
+| Winsorised mean | A mean after clamping the lowest and highest shares of the data to the quantile limits. | [11_04](html/11_04_outliers_heavy_tails.html) |
+| Huber M-estimator | A location estimator that treats small deviations like the mean and large ones like the median, with 95% efficiency at the normal. | [11_04](html/11_04_outliers_heavy_tails.html) |
+| Breakdown point | The largest share of contaminated data an estimator can tolerate before it can be moved arbitrarily; 50% for the median. | [11_04](html/11_04_outliers_heavy_tails.html) |

@@ -13,6 +13,7 @@ Distributions at work on real tasks: exploring data, choosing and fitting a dist
 | 11_05 Data drift | [notebook](notebooks/11_05_data_drift.ipynb) | [page](html/11_05_data_drift.html) | done |
 | 11_06 Class imbalance | [notebook](notebooks/11_06_class_imbalance.ipynb) | [page](html/11_06_class_imbalance.html) | done |
 | 11_07 Survival analysis | [notebook](notebooks/11_07_survival_analysis.ipynb) | [page](html/11_07_survival_analysis.html) | done |
+| 11_08 Queueing | [notebook](notebooks/11_08_queueing.ipynb) | [page](html/11_08_queueing.html) | done |
 
 ## Contents of the folders
 

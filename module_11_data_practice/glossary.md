@@ -37,7 +37,7 @@
 | Two-sample KS test | A test comparing two samples through the largest gap between their empirical CDFs. | [11_05](html/11_05_data_drift.html) |
 | Domain classifier | A model trained to tell reference rows from current rows; an AUC above 0.5 signals drift and its coefficients show where. | [11_05](html/11_05_data_drift.html) |
 | Importance weight | The ratio of current to reference density, used to re-weight reference data so it resembles the current population. | [11_05](html/11_05_data_drift.html) |
-| Jeffreys divergence | The sum of the two KL divergences between a pair of distributions, KL(p\\\|\\\|q) + KL(q\\\|\\\|p). | [11_05](html/11_05_data_drift.html) |
+| Jeffreys divergence | The sum of the two KL divergences between a pair of distributions, KL(p\\\\|\\\\|q) + KL(q\\\\|\\\\|p). | [11_05](html/11_05_data_drift.html) |
 | Class imbalance | A situation where one class, usually the one of interest, is much rarer than the other. | [11_06](html/11_06_class_imbalance.html) |
 | Undersampling | Training on all positives and only a random share of the negatives. | [11_06](html/11_06_class_imbalance.html) |
 | Oversampling | Repeating positive cases in the training set to increase their weight. | [11_06](html/11_06_class_imbalance.html) |
@@ -53,3 +53,11 @@
 | Restricted mean survival time | The area under the survival curve up to a chosen horizon: the average time lived within that horizon. | [11_07](html/11_07_survival_analysis.html) |
 | Log-rank test | A test comparing survival curves by summing observed minus expected events in one group over all event times. | [11_07](html/11_07_survival_analysis.html) |
 | Hazard ratio | The ratio of the hazards of two groups; constant over time under proportional hazards. | [11_07](html/11_07_survival_analysis.html) |
+| Utilisation | The share of time the servers are busy, arrival rate divided by total service capacity; the queue is stable only below 1. | [11_08](html/11_08_queueing.html) |
+| Little's law | In a stable system the average number of customers equals the arrival rate times the average time each spends in the system, L = lambda W. | [11_08](html/11_08_queueing.html) |
+| M/M/1 queue | A single server with Poisson arrivals and exponential service times; the number in the system is geometric with parameter equal to the utilisation. | [11_08](html/11_08_queueing.html) |
+| Erlang C formula | The probability that an arriving customer finds all c servers busy in an M/M/c queue with offered load a. | [11_08](html/11_08_queueing.html) |
+| Offered load | Arrival rate times mean service time, measured in erlangs: the average number of busy servers needed. | [11_08](html/11_08_queueing.html) |
+| Pollaczek-Khinchine formula | The mean wait of an M/G/1 queue: the M/M/1 wait multiplied by (1 + cs^2)/2, where cs^2 is the squared coefficient of variation of the service time. | [11_08](html/11_08_queueing.html) |
+| Pooling | Serving all customers from one shared queue instead of several separate ones, which shortens waits at the same utilisation. | [11_08](html/11_08_queueing.html) |
+| Lindley recursion | The relation W(n+1) = max(0, W(n) + S(n) - A(n+1)) that gives each customer's wait from the previous one. | [11_08](html/11_08_queueing.html) |

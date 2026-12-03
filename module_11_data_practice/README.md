@@ -12,6 +12,7 @@ Distributions at work on real tasks: exploring data, choosing and fitting a dist
 | 11_04 Outliers and heavy tails | [notebook](notebooks/11_04_outliers_heavy_tails.ipynb) | [page](html/11_04_outliers_heavy_tails.html) | done |
 | 11_05 Data drift | [notebook](notebooks/11_05_data_drift.ipynb) | [page](html/11_05_data_drift.html) | done |
 | 11_06 Class imbalance | [notebook](notebooks/11_06_class_imbalance.ipynb) | [page](html/11_06_class_imbalance.html) | done |
+| 11_07 Survival analysis | [notebook](notebooks/11_07_survival_analysis.ipynb) | [page](html/11_07_survival_analysis.html) | done |
 
 ## Contents of the folders
 

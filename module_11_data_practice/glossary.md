@@ -37,7 +37,7 @@
 | Two-sample KS test | A test comparing two samples through the largest gap between their empirical CDFs. | [11_05](html/11_05_data_drift.html) |
 | Domain classifier | A model trained to tell reference rows from current rows; an AUC above 0.5 signals drift and its coefficients show where. | [11_05](html/11_05_data_drift.html) |
 | Importance weight | The ratio of current to reference density, used to re-weight reference data so it resembles the current population. | [11_05](html/11_05_data_drift.html) |
-| Jeffreys divergence | The sum of the two KL divergences between a pair of distributions, KL(p\\\\|\\\\|q) + KL(q\\\\|\\\\|p). | [11_05](html/11_05_data_drift.html) |
+| Jeffreys divergence | The sum of the two KL divergences between a pair of distributions, KL(p\\\\\|\\\\\|q) + KL(q\\\\\|\\\\\|p). | [11_05](html/11_05_data_drift.html) |
 | Class imbalance | A situation where one class, usually the one of interest, is much rarer than the other. | [11_06](html/11_06_class_imbalance.html) |
 | Undersampling | Training on all positives and only a random share of the negatives. | [11_06](html/11_06_class_imbalance.html) |
 | Oversampling | Repeating positive cases in the training set to increase their weight. | [11_06](html/11_06_class_imbalance.html) |
@@ -61,3 +61,10 @@
 | Pollaczek-Khinchine formula | The mean wait of an M/G/1 queue: the M/M/1 wait multiplied by (1 + cs^2)/2, where cs^2 is the squared coefficient of variation of the service time. | [11_08](html/11_08_queueing.html) |
 | Pooling | Serving all customers from one shared queue instead of several separate ones, which shortens waits at the same utilisation. | [11_08](html/11_08_queueing.html) |
 | Lindley recursion | The relation W(n+1) = max(0, W(n) + S(n) - A(n+1)) that gives each customer's wait from the previous one. | [11_08](html/11_08_queueing.html) |
+| Synthetic data | Artificially generated data meant to stand in for real data when the real data cannot be shared or does not yet exist. | [11_09](html/11_09_synthetic_data_generation.html) |
+| Inverse-CDF sampling | Generating data from a distribution by applying its inverse CDF to uniform random numbers. | [11_09](html/11_09_synthetic_data_generation.html) |
+| Gaussian copula | A joint distribution built by correlating normal variables and mapping them to any chosen margins, preserving rank correlations but not tail dependence. | [11_09](html/11_09_synthetic_data_generation.html) |
+| Train on synthetic, test on real (TSTR) | Measuring the usefulness of synthetic data by the performance on real data of a model trained on it. | [11_09](html/11_09_synthetic_data_generation.html) |
+| Distance to closest record (DCR) | The distance from a synthetic row to the nearest real row; values near zero indicate copying. | [11_09](html/11_09_synthetic_data_generation.html) |
+| Membership inference | An attack that guesses whether a record was in the training data, here from its closeness to the synthetic data. | [11_09](html/11_09_synthetic_data_generation.html) |
+| Peeking | Testing repeatedly while data accumulate and stopping at the first significant result, which inflates the false-positive rate. | [11_09](html/11_09_synthetic_data_generation.html) |

@@ -39,11 +39,12 @@ MODULES = [
      "Score distributions and the confusion matrix, classification metrics, ROC and precision-recall curves, cost-sensitive thresholds, the base-rate fallacy, calibration, multiclass and regression diagnostics."),
     ("11", "module_11_data_practice", "Data science in practice",
      "Exploring distributions, fitting and choosing them, transformations, then outliers, drift, class imbalance, survival analysis, queueing and synthetic data."),
-    ("12", None, "Sampling algorithms", "Planned."),
+    ("12", "module_12_sampling_algorithms", "Sampling algorithms",
+     "Inverse-transform and Box-Muller sampling, rejection and importance sampling, Monte Carlo integration and variance reduction, MCMC and its variants."),
     ("13", None, "Capstone projects", "Planned."),
 ]
 
-IN_PROGRESS = set()   # modules shown with the badge "in progress" instead of "done"
+IN_PROGRESS = {"12"}   # modules shown with the badge "in progress" instead of "done"
 
 CSS = """
 :root { --bg:#fff; --panel:#f6f7f9; --text:#1b1f24; --muted:#5b636d; --border:#d8dce1; --main:#0072B2; --hit:#fff3cd; }

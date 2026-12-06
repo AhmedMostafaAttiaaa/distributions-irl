@@ -6,6 +6,7 @@ How a computer turns uniform random numbers into draws from any distribution, an
 
 | Lesson | Notebook | Interactive page | Status |
 |---|---|---|---|
+| 12_01 Inverse-transform sampling and Box-Muller | [notebook](notebooks/12_01_inverse_transform_box_muller.ipynb) | [page](html/12_01_inverse_transform_box_muller.html) | done |
 
 ## Contents of the folders
 

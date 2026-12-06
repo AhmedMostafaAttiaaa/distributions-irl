@@ -1,0 +1,26 @@
+# Module 12: Sampling algorithms
+
+How a computer turns uniform random numbers into draws from any distribution, and how it estimates averages and integrals with them: inverse-transform and Box-Muller sampling, rejection and importance sampling, Monte Carlo integration and variance reduction, MCMC and its variants.
+
+## Lessons
+
+| Lesson | Notebook | Interactive page | Status |
+|---|---|---|---|
+
+## Contents of the folders
+
+- `notebooks/`: the lessons (executed, with outputs).
+- `html/`: the interactive pages (calculators, simulators, 3D views).
+- `figures/`: PNG exports of every notebook figure, in notebook order.
+- `data/`: see its README.
+
+## How to open
+
+- Notebooks: open in VS Code or JupyterLab (run from the `notebooks/` folder; they import `common/style.py` from the repo root).
+- Pages: double-click the HTML file (internet needed for KaTeX and 3D).
+
+## Decisions
+
+- Every algorithm is written from scratch in NumPy and checked against SciPy and by simulation; each lesson has several worked examples with numbers, 2D and 3D figures and an interactive page.
+- Real data are reused from earlier modules where a lesson needs them (restaurant tips, mobile game retention).
+- Prerequisites: Modules 01 and 02 (distributions), 05 (sampling, Monte Carlo and the bootstrap), 07 (MCMC basics).

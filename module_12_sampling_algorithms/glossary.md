@@ -8,3 +8,9 @@
 | Marsaglia polar method | A rejection variant of Box-Muller that avoids sine and cosine by sampling a point in the unit disk; it accepts a share pi/4 of candidates. | [12_01](html/12_01_inverse_transform_box_muller.html) |
 | Truncated sampling by inverse transform | Sampling X conditional on a range (a, b) by restricting the uniform to the interval from F(a) to F(b) before inverting. | [12_01](html/12_01_inverse_transform_box_muller.html) |
 | Discrete inverse transform | Sampling a category by finding the first cumulative probability that exceeds a uniform number, usually with a binary search. | [12_01](html/12_01_inverse_transform_box_muller.html) |
+| Rejection sampling | Drawing from a target density by proposing from an easier density and accepting each proposal with probability f(x) / (M g(x)). | [12_02](html/12_02_rejection_sampling.html) |
+| Envelope constant M | A constant such that the target density never exceeds M times the proposal density; the acceptance rate is 1/M. | [12_02](html/12_02_rejection_sampling.html) |
+| Acceptance rate | The share of proposals that are kept; the number of proposals per accepted draw is geometric with mean 1/acceptance. | [12_02](html/12_02_rejection_sampling.html) |
+| Unnormalised density | A function proportional to a density whose normalising constant is unknown; rejection sampling works with it, and the acceptance rate estimates the constant. | [12_02](html/12_02_rejection_sampling.html) |
+| Marsaglia tail method | Sampling a normal conditional on exceeding a cut-off a by proposing a plus an exponential and accepting with probability exp(-(x - lambda)^2 / 2). | [12_02](html/12_02_rejection_sampling.html) |
+| Curse of dimensionality (rejection) | The collapse of the acceptance rate as dimension grows because a box envelope is almost all corners. | [12_02](html/12_02_rejection_sampling.html) |

@@ -14,3 +14,9 @@
 | Unnormalised density | A function proportional to a density whose normalising constant is unknown; rejection sampling works with it, and the acceptance rate estimates the constant. | [12_02](html/12_02_rejection_sampling.html) |
 | Marsaglia tail method | Sampling a normal conditional on exceeding a cut-off a by proposing a plus an exponential and accepting with probability exp(-(x - lambda)^2 / 2). | [12_02](html/12_02_rejection_sampling.html) |
 | Curse of dimensionality (rejection) | The collapse of the acceptance rate as dimension grows because a box envelope is almost all corners. | [12_02](html/12_02_rejection_sampling.html) |
+| Importance sampling | Estimating an expectation under a target density f by averaging h times the weight f/g over draws from an easier proposal density g. | [12_03](html/12_03_importance_sampling.html) |
+| Importance weight | The ratio f(x)/g(x) of the target to the proposal density at a draw; it corrects for sampling from the wrong distribution. | [12_03](html/12_03_importance_sampling.html) |
+| Self-normalised importance sampling | The weighted average of h divided by the sum of the weights; it needs the target only up to a constant and is biased by order 1/n. | [12_03](html/12_03_importance_sampling.html) |
+| Effective sample size (ESS) | (sum of weights)^2 divided by the sum of squared weights: the number of equally weighted draws that would give the same variance. | [12_03](html/12_03_importance_sampling.html) |
+| Optimal proposal (importance sampling) | The density proportional to \|h\| f, which minimises the variance of the importance-sampling estimator. | [12_03](html/12_03_importance_sampling.html) |
+| Weight degeneracy | The collapse of importance sampling when a few draws carry almost all of the weight, typical in high dimensions or with thin-tailed proposals. | [12_03](html/12_03_importance_sampling.html) |

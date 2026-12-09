@@ -8,6 +8,7 @@ How a computer turns uniform random numbers into draws from any distribution, an
 |---|---|---|---|
 | 12_01 Inverse-transform sampling and Box-Muller | [notebook](notebooks/12_01_inverse_transform_box_muller.ipynb) | [page](html/12_01_inverse_transform_box_muller.html) | done |
 | 12_02 Rejection sampling | [notebook](notebooks/12_02_rejection_sampling.ipynb) | [page](html/12_02_rejection_sampling.html) | done |
+| 12_03 Importance sampling | [notebook](notebooks/12_03_importance_sampling.ipynb) | [page](html/12_03_importance_sampling.html) | done |
 
 ## Contents of the folders
 

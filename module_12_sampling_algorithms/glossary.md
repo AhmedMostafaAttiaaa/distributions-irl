@@ -18,5 +18,11 @@
 | Importance weight | The ratio f(x)/g(x) of the target to the proposal density at a draw; it corrects for sampling from the wrong distribution. | [12_03](html/12_03_importance_sampling.html) |
 | Self-normalised importance sampling | The weighted average of h divided by the sum of the weights; it needs the target only up to a constant and is biased by order 1/n. | [12_03](html/12_03_importance_sampling.html) |
 | Effective sample size (ESS) | (sum of weights)^2 divided by the sum of squared weights: the number of equally weighted draws that would give the same variance. | [12_03](html/12_03_importance_sampling.html) |
-| Optimal proposal (importance sampling) | The density proportional to \|h\| f, which minimises the variance of the importance-sampling estimator. | [12_03](html/12_03_importance_sampling.html) |
+| Optimal proposal (importance sampling) | The density proportional to \\|h\\| f, which minimises the variance of the importance-sampling estimator. | [12_03](html/12_03_importance_sampling.html) |
 | Weight degeneracy | The collapse of importance sampling when a few draws carry almost all of the weight, typical in high dimensions or with thin-tailed proposals. | [12_03](html/12_03_importance_sampling.html) |
+| Monte Carlo integration | Estimating an integral, written as an expectation E[h(X)], by the average of h over independent random draws. | [12_04](html/12_04_monte_carlo_integration.html) |
+| Monte Carlo standard error | The standard deviation of the estimate, sigma / sqrt(n), estimated by the sample standard deviation divided by sqrt(n); it shrinks like n^(-1/2). | [12_04](html/12_04_monte_carlo_integration.html) |
+| Hit-or-miss estimator | An area estimator that counts the fraction of random points falling inside the region; it has larger variance than a sample mean of the height. | [12_04](html/12_04_monte_carlo_integration.html) |
+| Quasi-Monte Carlo | Integration with low-discrepancy points (Sobol, Halton) that fill the space evenly, with error about (log n)^d / n for smooth integrands. | [12_04](html/12_04_monte_carlo_integration.html) |
+| Scrambled Sobol sequence | A randomised low-discrepancy sequence that gives unbiased estimates and allows the error to be estimated from independent scramblings. | [12_04](html/12_04_monte_carlo_integration.html) |
+| Required sample size | The number of draws n = (1.96 sigma / epsilon)^2 needed for a 95 percent confidence half-width epsilon. | [12_04](html/12_04_monte_carlo_integration.html) |

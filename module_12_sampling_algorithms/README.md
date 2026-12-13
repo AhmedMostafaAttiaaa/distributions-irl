@@ -12,6 +12,7 @@ How a computer turns uniform random numbers into draws from any distribution, an
 | 12_04 Monte Carlo integration | [notebook](notebooks/12_04_monte_carlo_integration.ipynb) | [page](html/12_04_monte_carlo_integration.html) | done |
 | 12_05 Variance reduction | [notebook](notebooks/12_05_variance_reduction.ipynb) | [page](html/12_05_variance_reduction.html) | done |
 | 12_06 Sampling discrete distributions and the alias method | [notebook](notebooks/12_06_sampling_discrete_alias.ipynb) | [page](html/12_06_sampling_discrete_alias.html) | done |
+| 12_07 Metropolis-Hastings and diagnostics | [notebook](notebooks/12_07_metropolis_hastings_diagnostics.ipynb) | [page](html/12_07_metropolis_hastings_diagnostics.html) | done |
 
 ## Contents of the folders
 

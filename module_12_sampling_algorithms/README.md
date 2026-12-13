@@ -10,6 +10,7 @@ How a computer turns uniform random numbers into draws from any distribution, an
 | 12_02 Rejection sampling | [notebook](notebooks/12_02_rejection_sampling.ipynb) | [page](html/12_02_rejection_sampling.html) | done |
 | 12_03 Importance sampling | [notebook](notebooks/12_03_importance_sampling.ipynb) | [page](html/12_03_importance_sampling.html) | done |
 | 12_04 Monte Carlo integration | [notebook](notebooks/12_04_monte_carlo_integration.ipynb) | [page](html/12_04_monte_carlo_integration.html) | done |
+| 12_05 Variance reduction | [notebook](notebooks/12_05_variance_reduction.ipynb) | [page](html/12_05_variance_reduction.html) | done |
 
 ## Contents of the folders
 

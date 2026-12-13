@@ -543,7 +543,7 @@ function main() {
     const t = TG[el("tg").value], sc = num("sc"), T = Math.min(20000, Math.max(500, Math.round(num("T")))), burn = Math.floor(T / 5); el("scV").textContent = " " + sc.toFixed(2);
     const r = runChains(t.lp, t.st, sc, T), post = r.out.map(c => c.slice(burn)), pooled = [].concat(...post.map(c => Array.from(c))), mean = pooled.reduce((s, v) => s + v, 0) / pooled.length, vr = pooled.reduce((s, v) => s + (v - mean) ** 2, 0) / pooled.length;
     const c0 = post[0], mu0 = c0.reduce((s, v) => s + v, 0) / c0.length, ac1 = c0.reduce((s, v, i) => i > 0 ? s + (v - mu0) * (c0[i - 1] - mu0) : s, 0) / c0.reduce((s, v) => s + (v - mu0) ** 2, 0);
-    boxOut({ "acceptance rate": r.acc, "R-hat (4 chains, after burn-in)": rhatOf(post), "ESS of chain 1": essOf(c0), "autocorrelation time of chain 1": c0.length / essOf(c0), "lag-1 autocorrelation": ac1, "pooled mean (exact " + t.mean + ")": mean, "pooled variance (exact " + t.vr + ")": vr }, "mOut");
+    boxOut({ "acceptance rate": r.acc, "R-hat (4 chains, after burn-in)": rhatOf(post), "ESS of chain 1": essOf(c0), "autocorrelation time of chain 1": c0.length / essOf(c0), "lag-1 autocorrelation": ac1, ["pooled mean (exact " + t.mean + ")"]: mean, ["pooled variance (exact " + t.vr + ")"]: vr }, "mOut");
     const K = Math.min(T, 1500), xs = Array.from({ length: K }, (_, i) => i);
     drawChart(el("mChart"), { title: "Trace of the four chains (first " + K + " steps)", xlabel: "step", ylabel: "x", xrange: [0, K], series: r.out.map((c, i) => ({ kind: "line", xs, ys: Array.from(c.slice(0, K)), color: ["var(--main)", "var(--highlight)", "var(--sim)", "var(--neutral)"][i], label: "chain " + (i + 1) })) });
     const h = histo(pooled, t.lo, t.hi, 50), gx = linspace(t.lo, t.hi, 200);

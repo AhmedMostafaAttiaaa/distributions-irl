@@ -18,7 +18,7 @@
 | Importance weight | The ratio f(x)/g(x) of the target to the proposal density at a draw; it corrects for sampling from the wrong distribution. | [12_03](html/12_03_importance_sampling.html) |
 | Self-normalised importance sampling | The weighted average of h divided by the sum of the weights; it needs the target only up to a constant and is biased by order 1/n. | [12_03](html/12_03_importance_sampling.html) |
 | Effective sample size (ESS) | (sum of weights)^2 divided by the sum of squared weights: the number of equally weighted draws that would give the same variance. | [12_03](html/12_03_importance_sampling.html) |
-| Optimal proposal (importance sampling) | The density proportional to \\|h\\| f, which minimises the variance of the importance-sampling estimator. | [12_03](html/12_03_importance_sampling.html) |
+| Optimal proposal (importance sampling) | The density proportional to \\\|h\\\| f, which minimises the variance of the importance-sampling estimator. | [12_03](html/12_03_importance_sampling.html) |
 | Weight degeneracy | The collapse of importance sampling when a few draws carry almost all of the weight, typical in high dimensions or with thin-tailed proposals. | [12_03](html/12_03_importance_sampling.html) |
 | Monte Carlo integration | Estimating an integral, written as an expectation E[h(X)], by the average of h over independent random draws. | [12_04](html/12_04_monte_carlo_integration.html) |
 | Monte Carlo standard error | The standard deviation of the estimate, sigma / sqrt(n), estimated by the sample standard deviation divided by sqrt(n); it shrinks like n^(-1/2). | [12_04](html/12_04_monte_carlo_integration.html) |
@@ -26,3 +26,9 @@
 | Quasi-Monte Carlo | Integration with low-discrepancy points (Sobol, Halton) that fill the space evenly, with error about (log n)^d / n for smooth integrands. | [12_04](html/12_04_monte_carlo_integration.html) |
 | Scrambled Sobol sequence | A randomised low-discrepancy sequence that gives unbiased estimates and allows the error to be estimated from independent scramblings. | [12_04](html/12_04_monte_carlo_integration.html) |
 | Required sample size | The number of draws n = (1.96 sigma / epsilon)^2 needed for a 95 percent confidence half-width epsilon. | [12_04](html/12_04_monte_carlo_integration.html) |
+| Variance reduction | Methods that estimate the same expectation with a smaller variance than plain Monte Carlo at the same cost. | [12_05](html/12_05_variance_reduction.html) |
+| Antithetic variates | Pairing each draw U with its mirror 1 - U (or Z with -Z); for a monotone function the pair is negatively correlated and the average has lower variance. | [12_05](html/12_05_variance_reduction.html) |
+| Control variate | A correlated quantity with known mean subtracted (with coefficient beta) from the estimator; the variance is multiplied by 1 - rho^2 at the optimal beta. | [12_05](html/12_05_variance_reduction.html) |
+| Stratified sampling | Sampling each part of a partition in a fixed number of draws so that the between-strata variance disappears. | [12_05](html/12_05_variance_reduction.html) |
+| Neyman allocation | Allocating the sample to strata in proportion to the stratum weight times its standard deviation, which minimises the variance. | [12_05](html/12_05_variance_reduction.html) |
+| Common random numbers | Driving two simulated systems with the same random inputs so that their difference has lower variance. | [12_05](html/12_05_variance_reduction.html) |

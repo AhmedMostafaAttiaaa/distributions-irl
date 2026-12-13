@@ -18,7 +18,7 @@
 | Importance weight | The ratio f(x)/g(x) of the target to the proposal density at a draw; it corrects for sampling from the wrong distribution. | [12_03](html/12_03_importance_sampling.html) |
 | Self-normalised importance sampling | The weighted average of h divided by the sum of the weights; it needs the target only up to a constant and is biased by order 1/n. | [12_03](html/12_03_importance_sampling.html) |
 | Effective sample size (ESS) | (sum of weights)^2 divided by the sum of squared weights: the number of equally weighted draws that would give the same variance. | [12_03](html/12_03_importance_sampling.html) |
-| Optimal proposal (importance sampling) | The density proportional to \\\|h\\\| f, which minimises the variance of the importance-sampling estimator. | [12_03](html/12_03_importance_sampling.html) |
+| Optimal proposal (importance sampling) | The density proportional to \\\\|h\\\\| f, which minimises the variance of the importance-sampling estimator. | [12_03](html/12_03_importance_sampling.html) |
 | Weight degeneracy | The collapse of importance sampling when a few draws carry almost all of the weight, typical in high dimensions or with thin-tailed proposals. | [12_03](html/12_03_importance_sampling.html) |
 | Monte Carlo integration | Estimating an integral, written as an expectation E[h(X)], by the average of h over independent random draws. | [12_04](html/12_04_monte_carlo_integration.html) |
 | Monte Carlo standard error | The standard deviation of the estimate, sigma / sqrt(n), estimated by the sample standard deviation divided by sqrt(n); it shrinks like n^(-1/2). | [12_04](html/12_04_monte_carlo_integration.html) |
@@ -32,3 +32,10 @@
 | Stratified sampling | Sampling each part of a partition in a fixed number of draws so that the between-strata variance disappears. | [12_05](html/12_05_variance_reduction.html) |
 | Neyman allocation | Allocating the sample to strata in proportion to the stratum weight times its standard deviation, which minimises the variance. | [12_05](html/12_05_variance_reduction.html) |
 | Common random numbers | Driving two simulated systems with the same random inputs so that their difference has lower variance. | [12_05](html/12_05_variance_reduction.html) |
+| Alias method | A categorical sampler (Walker, Vose) that rearranges the probabilities into K equal columns of at most two outcomes, so each draw costs one uniform integer and one comparison. | [12_06](html/12_06_sampling_discrete_alias.html) |
+| Inverse-CDF search (categorical) | Sampling a category by finding the first cumulative probability above a uniform number, costing a binary search per draw. | [12_06](html/12_06_sampling_discrete_alias.html) |
+| Knuth's Poisson generator | Counting how many successive products of uniform numbers stay above exp(-lambda); it uses lambda + 1 uniforms on average and underflows for large lambda. | [12_06](html/12_06_sampling_discrete_alias.html) |
+| Gumbel-max trick | Sampling from a softmax by adding independent Gumbel noise to the logits and taking the argmax. | [12_06](html/12_06_sampling_discrete_alias.html) |
+| Gumbel top-k | Taking the k largest noisy logits to draw k distinct items with probabilities proportional to the weights of the items not yet chosen. | [12_06](html/12_06_sampling_discrete_alias.html) |
+| Temperature sampling | Sampling from softmax(z / T): low T concentrates the mass on the largest logit, high T tends to uniform. | [12_06](html/12_06_sampling_discrete_alias.html) |
+| Multinomial by conditional binomials | Generating category counts by drawing the first count as Binomial(n, p1) and splitting the remaining trials among the other categories. | [12_06](html/12_06_sampling_discrete_alias.html) |

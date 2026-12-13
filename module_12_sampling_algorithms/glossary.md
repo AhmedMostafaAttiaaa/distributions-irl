@@ -18,7 +18,7 @@
 | Importance weight | The ratio f(x)/g(x) of the target to the proposal density at a draw; it corrects for sampling from the wrong distribution. | [12_03](html/12_03_importance_sampling.html) |
 | Self-normalised importance sampling | The weighted average of h divided by the sum of the weights; it needs the target only up to a constant and is biased by order 1/n. | [12_03](html/12_03_importance_sampling.html) |
 | Effective sample size (ESS) | (sum of weights)^2 divided by the sum of squared weights: the number of equally weighted draws that would give the same variance. | [12_03](html/12_03_importance_sampling.html) |
-| Optimal proposal (importance sampling) | The density proportional to \\\\|h\\\\| f, which minimises the variance of the importance-sampling estimator. | [12_03](html/12_03_importance_sampling.html) |
+| Optimal proposal (importance sampling) | The density proportional to \\\\\|h\\\\\| f, which minimises the variance of the importance-sampling estimator. | [12_03](html/12_03_importance_sampling.html) |
 | Weight degeneracy | The collapse of importance sampling when a few draws carry almost all of the weight, typical in high dimensions or with thin-tailed proposals. | [12_03](html/12_03_importance_sampling.html) |
 | Monte Carlo integration | Estimating an integral, written as an expectation E[h(X)], by the average of h over independent random draws. | [12_04](html/12_04_monte_carlo_integration.html) |
 | Monte Carlo standard error | The standard deviation of the estimate, sigma / sqrt(n), estimated by the sample standard deviation divided by sqrt(n); it shrinks like n^(-1/2). | [12_04](html/12_04_monte_carlo_integration.html) |
@@ -39,3 +39,11 @@
 | Gumbel top-k | Taking the k largest noisy logits to draw k distinct items with probabilities proportional to the weights of the items not yet chosen. | [12_06](html/12_06_sampling_discrete_alias.html) |
 | Temperature sampling | Sampling from softmax(z / T): low T concentrates the mass on the largest logit, high T tends to uniform. | [12_06](html/12_06_sampling_discrete_alias.html) |
 | Multinomial by conditional binomials | Generating category counts by drawing the first count as Binomial(n, p1) and splitting the remaining trials among the other categories. | [12_06](html/12_06_sampling_discrete_alias.html) |
+| Metropolis-Hastings algorithm | A Markov-chain sampler that proposes a move and accepts it with probability min(1, pi(y) q(x\|y) / (pi(x) q(y\|x))); it needs the target only up to a constant. | [12_07](html/12_07_metropolis_hastings_diagnostics.html) |
+| Random-walk Metropolis | Metropolis-Hastings with a symmetric proposal y = x + noise, so the acceptance probability is min(1, pi(y) / pi(x)). | [12_07](html/12_07_metropolis_hastings_diagnostics.html) |
+| Detailed balance | The condition pi(x) P(x, y) = pi(y) P(y, x), which makes pi stationary for the chain. | [12_07](html/12_07_metropolis_hastings_diagnostics.html) |
+| Hastings correction | The factor q(x\|y) / q(y\|x) in the acceptance ratio that compensates for an asymmetric proposal. | [12_07](html/12_07_metropolis_hastings_diagnostics.html) |
+| Burn-in | The initial part of a Markov chain discarded because it still depends on the starting value. | [12_07](html/12_07_metropolis_hastings_diagnostics.html) |
+| Autocorrelation time | tau = 1 + 2 sum of the autocorrelations: the number of correlated draws worth one independent draw. | [12_07](html/12_07_metropolis_hastings_diagnostics.html) |
+| Effective sample size (MCMC) | n / tau: the number of independent draws with the same variance of the mean as the correlated chain. | [12_07](html/12_07_metropolis_hastings_diagnostics.html) |
+| Gelman-Rubin R-hat | A diagnostic comparing between-chain and within-chain variance across chains from dispersed starts; values above about 1.01 signal non-convergence. | [12_07](html/12_07_metropolis_hastings_diagnostics.html) |

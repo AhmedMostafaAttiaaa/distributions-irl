@@ -64,5 +64,5 @@
 | Bootstrap particle filter | The simplest particle filter, which proposes particles from the transition density so the weight is just the observation density. | [12_10](html/12_10_sequential_monte_carlo.html) |
 | Resampling | Drawing a new equally weighted particle set from the weighted one so that particles with small weights are dropped and those with large weights are copied. | [12_10](html/12_10_sequential_monte_carlo.html) |
 | Systematic resampling | A low-variance resampling scheme that uses one uniform draw and N evenly spaced points against the cumulative weights. | [12_10](html/12_10_sequential_monte_carlo.html) |
-| Weight degeneracy | The collapse of the importance weights onto a few particles, shown by a small effective sample size. | [12_10](html/12_10_sequential_monte_carlo.html) |
+| Particle weight degeneracy | The collapse of the importance weights onto a few particles, shown by a small effective sample size. | [12_10](html/12_10_sequential_monte_carlo.html) |
 | Tempered SMC sampler | An SMC sampler that moves particles through densities proportional to pi0^(1-b) f^b for b from 0 to 1, with reweighting, resampling and MCMC moves; it also estimates the normalising constant. | [12_10](html/12_10_sequential_monte_carlo.html) |

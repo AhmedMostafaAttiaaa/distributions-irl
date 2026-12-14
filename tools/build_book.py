@@ -41,10 +41,11 @@ MODULES = [
      "Exploring distributions, fitting and choosing them, transformations, then outliers, drift, class imbalance, survival analysis, queueing and synthetic data."),
     ("12", "module_12_sampling_algorithms", "Sampling algorithms",
      "Inverse-transform and Box-Muller sampling, rejection and importance sampling, Monte Carlo integration and variance reduction, MCMC and its variants."),
-    ("13", None, "Capstone projects", "Planned."),
+    ("13", "module_13_capstone_projects", "Capstone projects",
+     "End-to-end projects that combine the distributions, inference, Bayesian and sampling tools of the book: experiments, classifiers, anomaly detection, bandits, generative models, forecasting, survival, shrinkage, risk and language models."),
 ]
 
-IN_PROGRESS = set()   # modules shown with the badge "in progress" instead of "done"
+IN_PROGRESS = {"13"}   # modules shown with the badge "in progress" instead of "done"
 
 CSS = """
 :root { --bg:#fff; --panel:#f6f7f9; --text:#1b1f24; --muted:#5b636d; --border:#d8dce1; --main:#0072B2; --hit:#fff3cd; }

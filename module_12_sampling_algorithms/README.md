@@ -15,6 +15,7 @@ How a computer turns uniform random numbers into draws from any distribution, an
 | 12_07 Metropolis-Hastings and diagnostics | [notebook](notebooks/12_07_metropolis_hastings_diagnostics.ipynb) | [page](html/12_07_metropolis_hastings_diagnostics.html) | done |
 | 12_08 Gibbs Sampling | [notebook](notebooks/12_08_gibbs_sampling.ipynb) | [page](html/12_08_gibbs_sampling.html) | done |
 | 12_09 Hamiltonian Monte Carlo | [notebook](notebooks/12_09_hamiltonian_monte_carlo.ipynb) | [page](html/12_09_hamiltonian_monte_carlo.html) | done |
+| 12_10 Sequential Monte Carlo | [notebook](notebooks/12_10_sequential_monte_carlo.ipynb) | [page](html/12_10_sequential_monte_carlo.html) | done |
 
 ## Contents of the folders
 

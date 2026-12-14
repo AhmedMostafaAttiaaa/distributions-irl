@@ -1,0 +1,27 @@
+# Module 13: Capstone projects
+
+End-to-end projects that combine the tools of the earlier modules: each one goes from a business question to data, a model, checks against theory and simulation, and a decision.
+
+## Lessons
+
+| Lesson | Notebook | Interactive page | Status |
+|---|---|---|---|
+| 13_01 A/B test end to end | [notebook](notebooks/13_01_ab_test_end_to_end.ipynb) | [page](html/13_01_ab_test_end_to_end.html) | done |
+
+## Contents of the folders
+
+- `notebooks/`: the lessons (executed, with outputs).
+- `html/`: the interactive pages (animations, calculators, 3D views).
+- `figures/`: PNG exports of every notebook figure, in notebook order.
+- `data/`: see its README.
+
+## How to open
+
+- Notebooks: open in VS Code or JupyterLab (run from the `notebooks/` folder; they import `common/style.py` from the repo root).
+- Pages: double-click the HTML file (internet needed for KaTeX and 3D).
+
+## Decisions
+
+- Each lesson is explained in depth: "In plain words" cells after each derivation, three worked examples (the main one solved by hand, in code and by simulation), every claim verified by simulation.
+- Pages are single self-contained files (vanilla JS and SVG) with animations where they help.
+- Data are synthetic unless a lesson says otherwise.

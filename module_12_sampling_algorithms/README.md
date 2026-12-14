@@ -13,6 +13,7 @@ How a computer turns uniform random numbers into draws from any distribution, an
 | 12_05 Variance reduction | [notebook](notebooks/12_05_variance_reduction.ipynb) | [page](html/12_05_variance_reduction.html) | done |
 | 12_06 Sampling discrete distributions and the alias method | [notebook](notebooks/12_06_sampling_discrete_alias.ipynb) | [page](html/12_06_sampling_discrete_alias.html) | done |
 | 12_07 Metropolis-Hastings and diagnostics | [notebook](notebooks/12_07_metropolis_hastings_diagnostics.ipynb) | [page](html/12_07_metropolis_hastings_diagnostics.html) | done |
+| 12_08 Gibbs Sampling | [notebook](notebooks/12_08_gibbs_sampling.ipynb) | [page](html/12_08_gibbs_sampling.html) | done |
 
 ## Contents of the folders
 

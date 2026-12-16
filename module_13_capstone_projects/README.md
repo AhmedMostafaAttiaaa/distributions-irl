@@ -9,6 +9,7 @@ End-to-end projects that combine the tools of the earlier modules: each one goes
 | 13_01 A/B test end to end | [notebook](notebooks/13_01_ab_test_end_to_end.ipynb) | [page](html/13_01_ab_test_end_to_end.html) | done |
 | 13_02 Spam classifier with naive Bayes | [notebook](notebooks/13_02_spam_classifier_naive_bayes.ipynb) | [page](html/13_02_spam_classifier_naive_bayes.html) | done |
 | 13_03 Fraud and anomaly detector | [notebook](notebooks/13_03_fraud_anomaly_detector.ipynb) | [page](html/13_03_fraud_anomaly_detector.html) | done |
+| 13_04 Bayesian bandit simulator | [notebook](notebooks/13_04_bayesian_bandit_simulator.ipynb) | [page](html/13_04_bayesian_bandit_simulator.html) | done |
 
 ## Contents of the folders
 

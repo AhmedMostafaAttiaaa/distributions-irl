@@ -10,6 +10,7 @@ End-to-end projects that combine the tools of the earlier modules: each one goes
 | 13_02 Spam classifier with naive Bayes | [notebook](notebooks/13_02_spam_classifier_naive_bayes.ipynb) | [page](html/13_02_spam_classifier_naive_bayes.html) | done |
 | 13_03 Fraud and anomaly detector | [notebook](notebooks/13_03_fraud_anomaly_detector.ipynb) | [page](html/13_03_fraud_anomaly_detector.html) | done |
 | 13_04 Bayesian bandit simulator | [notebook](notebooks/13_04_bayesian_bandit_simulator.ipynb) | [page](html/13_04_bayesian_bandit_simulator.html) | done |
+| 13_05 VAE latent explorer | [notebook](notebooks/13_05_vae_latent_explorer.ipynb) | [page](html/13_05_vae_latent_explorer.html) | done |
 
 ## Contents of the folders
 

@@ -13,6 +13,7 @@ End-to-end projects that combine the tools of the earlier modules: each one goes
 | 13_05 VAE latent explorer | [notebook](notebooks/13_05_vae_latent_explorer.ipynb) | [page](html/13_05_vae_latent_explorer.html) | done |
 | 13_06 Demand forecasting with count models | [notebook](notebooks/13_06_demand_forecasting_count_models.ipynb) | [page](html/13_06_demand_forecasting_count_models.html) | done |
 | 13_07 Customer churn and lifetime value | [notebook](notebooks/13_07_customer_churn_survival.ipynb) | [page](html/13_07_customer_churn_survival.html) | done |
+| 13_08 Hierarchical ratings and shrinkage | [notebook](notebooks/13_08_hierarchical_ratings_shrinkage.ipynb) | [page](html/13_08_hierarchical_ratings_shrinkage.html) | done |
 
 ## Contents of the folders
 

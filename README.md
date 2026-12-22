@@ -57,3 +57,7 @@ Some modules list extra needs in their own `README.md`. Datasets are documented 
 - `common/style.py`: colour palette and plot settings only.
 - `templates/`: skeletons for new lesson notebooks and pages.
 - `tools/`: `build_book.py` (index and glossary) and `link_book.py` (navigation links between lessons).
+
+## License
+
+MIT, see [LICENSE](LICENSE). Datasets keep their own licenses, listed in each module's `data/README.md`.

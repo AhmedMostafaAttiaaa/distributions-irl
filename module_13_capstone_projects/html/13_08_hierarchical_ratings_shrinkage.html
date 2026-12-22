@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13_08 Hierarchical ratings and shrinkage | Probability Distributions Book</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+/* ---------- Theme: colorblind-safe Okabe-Ito colors, light and dark ---------- */
+:root {
+  --bg: #ffffff; --panel: #f6f7f9; --text: #1b1f24; --muted: #5b636d; --border: #d8dce1;
+  --main: #0072B2;      /* theoretical curve */
+  --sim: #E69F00;       /* simulated samples */
+  --highlight: #D55E00; --third: #009E73; /* shaded region */
+  --grid: #e3e6ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171a; --panel: #1d2126; --text: #e8eaed; --muted: #9aa3ad; --border: #343a41;
+    --main: #56B4E9; --sim: #E69F00; --highlight: #F08A4B; --third: #2FD0A0; --grid: #2b3036;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 0 16px 48px; }
+h1 { font-size: 1.7rem; margin: 20px 0 4px; }
+h2 { font-size: 1.2rem; margin: 28px 0 10px; }
+p, li { color: var(--text); }
+.muted { color: var(--muted); }
+
+/* ---------- Navigation bar ---------- */
+nav.topnav { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap;
+  padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--panel); }
+nav.topnav a { color: var(--main); text-decoration: none; font-weight: 600; }
+nav.topnav a:hover { text-decoration: underline; }
+nav.topnav .disabled { color: var(--muted); }
+
+/* ---------- Cards and layout ---------- */
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 720px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+/* ---------- Sliders ---------- */
+.slider-row { display: grid; grid-template-columns: 90px 1fr 70px; align-items: center; gap: 10px; margin: 6px 0; }
+.slider-row label { font-weight: 600; }
+.slider-row output { text-align: right; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--main); }
+input[type=number] { width: 80px; padding: 4px 6px; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px; }
+button { background: var(--main); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px;
+  font: inherit; font-weight: 600; cursor: pointer; }
+button.secondary { background: transparent; color: var(--main); border: 1px solid var(--main); }
+@media (prefers-color-scheme: dark) { button { color: #0b0d0f; } }
+
+/* ---------- Readouts ---------- */
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.readout { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+.readout .name { color: var(--muted); font-size: 0.8rem; }
+.readout .value { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- Charts (SVG) ---------- */
+svg.chart { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
+svg.chart text { fill: var(--muted); font-size: 12px; font-family: inherit; }
+svg.chart .title { fill: var(--text); font-size: 14px; font-weight: 600; }
+svg.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+svg.chart .axisline { stroke: var(--muted); stroke-width: 1; }
+.plot3d { width: 100%; height: 420px; }
+.cards3 .card h3 { margin: 0 0 6px; font-size: 1rem; }
+footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+footer a { color: var(--main); }
+
+
+.plain { border-left: 4px solid var(--main); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 8px 0; }
+.controls label { display: inline-flex; gap: 6px; align-items: center; }
+select, input[type=number] { padding: 5px 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
+svg.chart { width: 100%; height: auto; display: block; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a href="../../index.html">Book index</a>
+  <a href="13_07_customer_churn_survival.html">&larr; Previous lesson</a>
+  <a class="disabled" href="#">Next lesson &rarr;</a>
+</nav>
+<main>
+<h1>13_08 Hierarchical ratings and shrinkage</h1>
+<p class="muted">Partial pooling for product ratings: why two five-star reviews are not a great product, empirical Bayes, the winner's curse and ranking rules.</p>
+<section class="card"><h2 style="margin-top:0">Key ideas</h2><p>$\theta_i\sim N(\mu_0,\tau^2)$, $\bar y_i\sim N(\theta_i,\sigma^2/n_i)$. Weight $w=\tau^2/(\tau^2+\sigma^2/n)=n/(n+n_0)$ with $n_0=\sigma^2/\tau^2$. Posterior $N\big(\mu_0+w(\bar y-\mu_0),\,w\sigma^2/n\big)$. Empirical Bayes: maximise $\sum\ln N(\bar y_i;\mu_0,\tau^2+\sigma^2/n_i)$. Gain in MSE $=1-w$. Winner's curse: $E[\theta\mid\text{top}]&lt;\bar y$.</p></section>
+<section class="card plain"><h2 style="margin-top:0">In plain words</h2><ul>
+<li><strong>A few reviews say little:</strong> the fewer the reviews, the more the estimate is pulled to the crowd average.</li>
+<li><strong>The pull is a number you can compute:</strong> the weight on the product's own data is $n/(n+n_0)$, and the prior is worth about six reviews here.</li>
+<li><strong>Sorting by raw average rewards luck:</strong> the raw top ten had a median of 2 reviews and overstated quality by 0.9 stars.</li>
+<li><strong>Shrinkage keeps the coverage and narrows the intervals,</strong> and the list is better in all 200 simulated marketplaces.</li>
+<li><strong>A minimum-review rule starves new products;</strong> the posterior mean lets a new star in after about ten reviews.</li></ul></section>
+
+<section id="shrinkPanel">
+  <h2>How much should a few reviews count?</h2>
+  <div class="card">
+    <p>Products' true qualities follow $N(\mu_0,\tau^2)$ and each review is the quality plus noise with SD $\sigma$. A product with raw average $\bar y$ from $n$ reviews has the posterior $N\big(\mu_0+w(\bar y-\mu_0),\,w\sigma^2/n\big)$ with $w=\tau^2/(\tau^2+\sigma^2/n)$.</p>
+    <div class="controls">
+      <label>population mean $\mu_0$ <input type="number" id="m0" value="3.8" step="0.1" style="width:70px"></label>
+      <label>spread $\tau$ <input type="number" id="tau" value="0.4" min="0.02" step="0.05" style="width:70px"></label>
+      <label>review noise $\sigma$ <input type="number" id="sg" value="1" min="0.1" step="0.1" style="width:70px"></label>
+    </div>
+    <div class="controls">
+      <label>raw average $\bar y$ <input type="number" id="yb" value="5" step="0.1" style="width:70px"></label>
+      <label>reviews $n$ <input type="number" id="nn" value="2" min="1" step="1" style="width:70px"></label>
+      <label>threshold for $P(\theta&gt;\cdot)$ <input type="number" id="thr" value="4.2" step="0.1" style="width:70px"></label>
+    </div>
+    <div class="readouts" id="aOut"></div>
+    <svg class="chart" id="aChart" viewBox="0 0 480 300"></svg>
+    <svg class="chart" id="bChart" viewBox="0 0 480 300"></svg>
+  </div>
+</section>
+<section>
+  <h2>Is lamp A really better than lamp C?</h2>
+  <div class="card">
+    <p>Two products with their own raw averages and review counts (same population as above). The difference of true qualities is normal, so $P(\theta_A&gt;\theta_C)$ follows from the two posteriors.</p>
+    <div class="controls">
+      <label>A: average <input type="number" id="ya" value="5" step="0.1" style="width:60px"></label><label>reviews <input type="number" id="na" value="2" min="1" style="width:60px"></label>
+      <label>C: average <input type="number" id="yc" value="4.2" step="0.1" style="width:60px"></label><label>reviews <input type="number" id="nc" value="500" min="1" style="width:60px"></label>
+    </div>
+    <div class="readouts" id="cOut"></div>
+    <svg class="chart" id="cChart" viewBox="0 0 480 300"></svg>
+  </div>
+</section>
+<section>
+  <h2>Build a marketplace and rank it</h2>
+  <div class="card">
+    <p>The page draws 300 products with a heavy-tailed number of reviews, generates their raw averages, fits the prior by empirical Bayes (marginal maximum likelihood over $\mu_0,\tau$, with $\sigma$ as above), and compares the top-10 lists chosen by raw average and by posterior mean against the truth.</p>
+    <div class="controls"><label>products <select id="kk"><option>100</option><option selected>300</option><option>1000</option></select></label><button id="gos" type="button">New marketplace</button></div>
+    <div class="readouts" id="sOut"></div>
+    <svg class="chart" id="sChart" viewBox="0 0 480 300"></svg>
+  </div>
+</section>
+<section>
+  <h2>3D view: the posterior mean over raw average and number of reviews</h2>
+  <div class="card"><div id="plot3d" class="plot3d"></div></div>
+  <p class="muted">With $\mu_0=3.8$, $\tau=0.4$, $\sigma=1$: at 1 to 3 reviews the surface is almost flat (the crowd average dominates), at 100 reviews it follows the diagonal. Plotly is loaded from a CDN only on this page.</p>
+</section>
+
+<section>
+  <h2>Where it is used</h2>
+  <div class="grid3 cards3">
+    <div class="card"><h3>Statistics</h3><p>Empirical Bayes, random-effects and multilevel models, James-Stein estimation, small-area estimation, selection bias and the winner's curse.</p></div>
+    <div class="card"><h3>Data science</h3><p>Product and seller ratings, top-rated lists, click-through rates by ad, sports and school rankings, A/B tests with many variants.</p></div>
+    <div class="card"><h3>ML and AI</h3><p>Regularisation as a prior, hierarchical Bayesian models, target encoding for rare categories, cold-start recommendation and exploration.</p></div>
+  </div>
+</section>
+<footer>Matching notebook: <a href="../notebooks/13_08_hierarchical_ratings_shrinkage.ipynb">notebooks/13_08_hierarchical_ratings_shrinkage.ipynb</a></footer>
+</main>
+<script>
+"use strict";
+/* =====================================================================
+   SECTION A. MATH HELPERS (small, readable, no libraries)
+   ===================================================================== */
+
+// log(n!) using a running sum; fine for the sizes used in these lessons.
+function logFactorial(n) {
+  let total = 0;
+  for (let i = 2; i <= n; i++) total += Math.log(i);
+  return total;
+}
+
+// Binomial PMF computed in log space so large n does not overflow.
+function binomPmf(k, n, p) {
+  if (k < 0 || k > n) return 0;
+  if (p === 0) return k === 0 ? 1 : 0;
+  if (p === 1) return k === n ? 1 : 0;
+  const logChoose = logFactorial(n) - logFactorial(k) - logFactorial(n - k);
+  return Math.exp(logChoose + k * Math.log(p) + (n - k) * Math.log(1 - p));
+}
+
+// Turn an array of probabilities into running totals (the CDF).
+function cumulative(probs) {
+  const out = [];
+  let running = 0;
+  for (const p of probs) { running += p; out.push(running); }
+  return out;
+}
+
+// Mean, variance, std and skewness of a discrete distribution given as (xs, probs).
+function discreteMoments(xs, probs) {
+  let mean = 0;
+  for (let i = 0; i < xs.length; i++) mean += xs[i] * probs[i];
+  let variance = 0, third = 0;
+  for (let i = 0; i < xs.length; i++) {
+    const d = xs[i] - mean;
+    variance += d * d * probs[i];
+    third += d * d * d * probs[i];
+  }
+  const std = Math.sqrt(variance);
+  const skew = std > 0 ? third / (std * std * std) : 0;
+  return { mean, variance, std, skew };
+}
+
+// Sample from a discrete distribution by inverting the CDF (xs sorted ascending).
+function sampleDiscrete(xs, cdf, count) {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const u = Math.random();
+    let j = 0;
+    while (j < cdf.length - 1 && cdf[j] < u) j++;
+    out.push(xs[j]);
+  }
+  return out;
+}
+
+// Format a number for display.
+function fmt(x, digits = 4) { return Number.isFinite(x) ? x.toFixed(digits) : "n/a"; }
+
+/* =====================================================================
+   SECTION B. UI HELPERS: sliders and readouts
+   ===================================================================== */
+
+// Add a labelled slider to a container. Calls onChange(value) whenever it moves.
+function addSlider(container, { label, min, max, step, value, onChange }) {
+  const row = document.createElement("div");
+  row.className = "slider-row";
+  const name = document.createElement("label");
+  name.textContent = label;
+  const input = document.createElement("input");
+  Object.assign(input, { type: "range", min, max, step, value });
+  const out = document.createElement("output");
+  out.textContent = value;
+  input.addEventListener("input", () => { out.textContent = input.value; onChange(Number(input.value)); });
+  row.append(name, input, out);
+  container.appendChild(row);
+  return { get: () => Number(input.value) };
+}
+
+// Fill the readouts grid from an object like { Mean: 1.2, Variance: 3.4 }.
+function showReadouts(values) {
+  const box = document.getElementById("readouts");
+  box.innerHTML = "";
+  for (const [name, value] of Object.entries(values)) {
+    const cell = document.createElement("div");
+    cell.className = "readout";
+    cell.innerHTML = `<div class="name">${name}</div><div class="value">${typeof value === "string" ? value : fmt(value)}</div>`;
+    box.appendChild(cell);
+  }
+}
+
+/* =====================================================================
+   SECTION C. SVG CHART HELPERS
+   drawChart(svgElement, spec) where spec is:
+     { title, xlabel, ylabel,
+       series: [ { kind: "bar" | "line" | "step" | "points", xs, ys, color, label } ],
+       shade: [a, b]   // optional: highlight x values between a and b
+       xrange, yrange  // optional fixed ranges
+     }
+   ===================================================================== */
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svgEl(name, attrs, text) {
+  const node = document.createElementNS(SVG_NS, name);
+  for (const [key, value] of Object.entries(attrs || {})) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// Pick about 5 round tick values between lo and hi.
+function niceTicks(lo, hi) {
+  const span = hi - lo || 1;
+  const rawStep = span / 5;
+  const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  const options = [1, 2, 5, 10];
+  let step = magnitude;
+  for (const o of options) { if (o * magnitude >= rawStep) { step = o * magnitude; break; } }
+  const ticks = [];
+  for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) ticks.push(Number(t.toPrecision(10)));
+  return ticks;
+}
+
+function drawChart(svg, spec) {
+  const W = 480, H = 300;
+  const margin = { left: 52, right: 14, top: 34, bottom: 44 };
+  const plotW = W - margin.left - margin.right;
+  const plotH = H - margin.top - margin.bottom;
+  svg.innerHTML = "";
+
+  // Work out the data ranges from all series.
+  let xmin = Infinity, xmax = -Infinity, ymax = 0;
+  for (const s of spec.series) {
+    for (const x of s.xs) { xmin = Math.min(xmin, x); xmax = Math.max(xmax, x); }
+    for (const y of s.ys) ymax = Math.max(ymax, y);
+  }
+  if (spec.xrange) [xmin, xmax] = spec.xrange;
+  if (spec.yrange) ymax = spec.yrange[1];
+  ymax = ymax * 1.08 || 1;
+  const hasBars = spec.series.some(s => s.kind === "bar");
+  const pad = (hasBars && !spec.series.some(s => s.width)) ? 0.7 : 0;               // keep the first and last bar inside the axes
+  const x0 = xmin - pad, x1 = xmax + pad || 1;
+  const sx = x => margin.left + (x - x0) / (x1 - x0) * plotW;
+  const sy = y => margin.top + plotH - y / ymax * plotH;
+
+  // Title, grid and axes.
+  svg.appendChild(svgEl("text", { x: W / 2, y: 20, "text-anchor": "middle", class: "title" }, spec.title || ""));
+  for (const t of niceTicks(0, ymax)) {
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: W - margin.right, y1: sy(t), y2: sy(t), class: "gridline" }));
+    svg.appendChild(svgEl("text", { x: margin.left - 6, y: sy(t) + 4, "text-anchor": "end" }, String(t)));
+  }
+  for (const t of niceTicks(x0, x1)) {
+    svg.appendChild(svgEl("text", { x: sx(t), y: H - margin.bottom + 16, "text-anchor": "middle" }, String(t)));
+  }
+  svg.appendChild(svgEl("line", { x1: margin.left, x2: W - margin.right, y1: sy(0), y2: sy(0), class: "axisline" }));
+  svg.appendChild(svgEl("text", { x: W / 2, y: H - 6, "text-anchor": "middle" }, spec.xlabel || ""));
+  const yl = svgEl("text", { x: 14, y: H / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${H / 2})` }, spec.ylabel || "");
+  svg.appendChild(yl);
+
+  // Shaded region for the probability calculator.
+  if (spec.shade) {
+    const [a, b] = spec.shade;
+    svg.appendChild(svgEl("rect", { x: sx(a - (hasBars ? 0.5 : 0)), y: margin.top,
+      width: Math.max(0, sx(b + (hasBars ? 0.5 : 0)) - sx(a - (hasBars ? 0.5 : 0))), height: plotH,
+      fill: "var(--highlight)", opacity: 0.15 }));
+  }
+
+  // Area under a curve between a and b (continuous distributions): spec.fillUnder = [a, b]
+  if (spec.fillUnder) {
+    const curve = spec.series.find(s => s.kind === "line");
+    const regions = Array.isArray(spec.fillUnder[0]) ? spec.fillUnder : [spec.fillUnder];   // one [a, b] or several
+    for (const [a, b] of regions) {
+      const heightAt = x => {                          // curve height at x (linear interpolation; at a vertical edge take the top)
+        const exact = curve.ys.filter((_, i) => curve.xs[i] === x);
+        if (exact.length) return Math.max(...exact);
+        for (let i = 1; i < curve.xs.length; i++) {
+          if (x <= curve.xs[i] && curve.xs[i] > curve.xs[i - 1]) {
+            return curve.ys[i - 1] + (curve.ys[i] - curve.ys[i - 1]) * (x - curve.xs[i - 1]) / (curve.xs[i] - curve.xs[i - 1]);
+          }
+        }
+        return 0;
+      };
+      const left = Math.max(a, curve.xs[0]), right = Math.min(b, curve.xs[curve.xs.length - 1]);
+      let points = `${sx(left)},${sy(0)} ${sx(left)},${sy(heightAt(left))}`;
+      curve.xs.forEach((x, i) => { if (x > left && x < right) points += ` ${sx(x)},${sy(curve.ys[i])}`; });
+      points += ` ${sx(right)},${sy(heightAt(right))} ${sx(right)},${sy(0)}`;
+      svg.appendChild(svgEl("polygon", { points, fill: "var(--highlight)", opacity: 0.35 }));
+    }
+  }
+
+  // Draw each series.
+  const legendItems = [];
+  for (const s of spec.series) {
+    const color = s.color || "var(--main)";
+    if (s.kind === "bar") {
+      const barW = s.width ? Math.max(1, plotW / (x1 - x0) * s.width) : Math.max(1, plotW / (x1 - x0) * 0.8);   // s.width is in data units (histograms)
+      s.xs.forEach((x, i) => {
+        const inside = spec.shade && x >= spec.shade[0] && x <= spec.shade[1];
+        svg.appendChild(svgEl("rect", { x: sx(x) - barW / 2, y: sy(s.ys[i]), width: barW,
+          height: Math.max(0, sy(0) - sy(s.ys[i])), fill: inside ? "var(--highlight)" : color,
+          opacity: s.opacity || 0.9 }));
+      });
+    } else if (s.kind === "points") {
+      s.xs.forEach((x, i) => svg.appendChild(svgEl("circle", { cx: sx(x), cy: sy(s.ys[i]), r: 3, fill: color })));
+    } else {
+      let d = "";
+      s.xs.forEach((x, i) => {
+        if (s.kind === "step" && i > 0) d += ` L${sx(x)},${sy(s.ys[i - 1])}`;
+        d += (i === 0 ? "M" : " L") + `${sx(x)},${sy(s.ys[i])}`;
+      });
+      svg.appendChild(svgEl("path", { d, fill: "none", stroke: color, "stroke-width": 2.2 }));
+    }
+    if (s.label) legendItems.push({ label: s.label, color });
+  }
+  legendItems.forEach((item, i) => {
+    const lx = W - margin.right - 130, ly = margin.top + 6 + i * 16;
+    svg.appendChild(svgEl("rect", { x: lx, y: ly - 8, width: 12, height: 10, fill: item.color }));
+    svg.appendChild(svgEl("text", { x: lx + 18, y: ly + 1 }, item.label));
+  });
+}
+
+// Log-log scatter/line chart for power laws. spec: { title, xlabel, ylabel, series: [{kind: "points"|"line", xs, ys, color, label}] }
+// Axes show decades (1, 10, 100, ...); all x and y values must be positive.
+function drawLogLog(svg, spec) {
+  const W = 480, H = 300;
+  const margin = { left: 52, right: 14, top: 34, bottom: 44 };
+  const plotW = W - margin.left - margin.right, plotH = H - margin.top - margin.bottom;
+  svg.innerHTML = "";
+  let xlo = Infinity, xhi = -Infinity, ylo = Infinity, yhi = -Infinity;
+  for (const s of spec.series) {
+    s.xs.forEach((x, i) => {
+      if (x > 0 && s.ys[i] > 0) {
+        xlo = Math.min(xlo, Math.log10(x)); xhi = Math.max(xhi, Math.log10(x));
+        ylo = Math.min(ylo, Math.log10(s.ys[i])); yhi = Math.max(yhi, Math.log10(s.ys[i]));
+      }
+    });
+  }
+  xlo = Math.floor(xlo); xhi = Math.max(Math.ceil(xhi), xlo + 1);
+  ylo = Math.floor(ylo); yhi = Math.max(Math.ceil(yhi), ylo + 1);
+  const sx = x => margin.left + (Math.log10(x) - xlo) / (xhi - xlo) * plotW;
+  const sy = y => margin.top + plotH - (Math.log10(y) - ylo) / (yhi - ylo) * plotH;
+  svg.appendChild(svgEl("text", { x: W / 2, y: 20, "text-anchor": "middle", class: "title" }, spec.title || ""));
+  for (let e = ylo; e <= yhi; e++) {
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: W - margin.right, y1: sy(Math.pow(10, e)), y2: sy(Math.pow(10, e)), class: "gridline" }));
+    svg.appendChild(svgEl("text", { x: margin.left - 6, y: sy(Math.pow(10, e)) + 4, "text-anchor": "end" }, "1e" + e));
+  }
+  for (let e = xlo; e <= xhi; e++) {
+    svg.appendChild(svgEl("line", { x1: sx(Math.pow(10, e)), x2: sx(Math.pow(10, e)), y1: margin.top, y2: margin.top + plotH, class: "gridline" }));
+    svg.appendChild(svgEl("text", { x: sx(Math.pow(10, e)), y: H - margin.bottom + 16, "text-anchor": "middle" }, "1e" + e));
+  }
+  svg.appendChild(svgEl("text", { x: W / 2, y: H - 6, "text-anchor": "middle" }, spec.xlabel || ""));
+  svg.appendChild(svgEl("text", { x: 14, y: H / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${H / 2})` }, spec.ylabel || ""));
+  spec.series.forEach((s, idx) => {
+    const color = s.color || "var(--main)";
+    if (s.kind === "points") {
+      s.xs.forEach((x, i) => { if (x > 0 && s.ys[i] > 0) svg.appendChild(svgEl("circle", { cx: sx(x), cy: sy(s.ys[i]), r: 2.2, fill: color })); });
+    } else {
+      let d = "";
+      s.xs.forEach((x, i) => { if (x > 0 && s.ys[i] > 0) d += (d === "" ? "M" : " L") + `${sx(x)},${sy(s.ys[i])}`; });
+      svg.appendChild(svgEl("path", { d, fill: "none", stroke: color, "stroke-width": 2.2 }));
+    }
+    if (s.label) {
+      svg.appendChild(svgEl("rect", { x: W - margin.right - 130, y: margin.top + idx * 16 - 2, width: 12, height: 10, fill: color }));
+      svg.appendChild(svgEl("text", { x: W - margin.right - 112, y: margin.top + idx * 16 + 7 }, s.label));
+    }
+  });
+}
+
+/* =====================================================================
+   SECTION D. OPTIONAL 3D (Plotly gl3d partial bundle, loaded on demand)
+   ===================================================================== */
+function loadPlotlyThen(callback) {
+  if (window.Plotly) { callback(); return; }
+  const script = document.createElement("script");
+  script.src = "https://cdn.plot.ly/plotly-gl3d-2.35.2.min.js";
+  script.onload = callback;
+  script.onerror = () => { document.getElementById("plot3d").textContent = "Could not load Plotly from the CDN (check your connection)."; };
+  document.head.appendChild(script);
+}
+
+
+
+/* =====================================================================
+   SECTION M. SPECIAL FUNCTIONS for continuous distributions (Numerical Recipes style, plain loops)
+   ===================================================================== */
+function lgamma(z) {                      // log Gamma(z), Lanczos approximation, z > 0
+  const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = z, tmp = z + 5.5;
+  tmp -= (z + 0.5) * Math.log(tmp);
+  let series = 1.000000000190015;
+  for (let j = 0; j < 6; j++) series += c[j] / ++y;
+  return -tmp + Math.log(2.5066282746310005 * series / z);
+}
+function gammaP(a, x) {                   // regularized lower incomplete gamma P(a, x)
+  if (x <= 0) return 0;
+  if (x < a + 1) {
+    let sum = 1 / a, term = sum;
+    for (let n = 1; n < 1000; n++) { term *= x / (a + n); sum += term; if (Math.abs(term) < Math.abs(sum) * 1e-14) break; }
+    return sum * Math.exp(-x + a * Math.log(x) - lgamma(a));
+  }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 1000; i++) {
+    const an = -i * (i - a);
+    b += 2;
+    d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300;
+    c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+    d = 1 / d;
+    const delta = d * c;
+    h *= delta;
+    if (Math.abs(delta - 1) < 1e-14) break;
+  }
+  return 1 - Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+function betaI(x, a, b) {                 // regularized incomplete beta I_x(a, b)
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const front = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+  const cf = (xx, aa, bb) => {
+    let c = 1, d = 1 - (aa + bb) * xx / (aa + 1);
+    if (Math.abs(d) < 1e-300) d = 1e-300;
+    d = 1 / d;
+    let h = d;
+    for (let m = 1; m < 1000; m++) {
+      const m2 = 2 * m;
+      let an = m * (bb - m) * xx / ((aa + m2 - 1) * (aa + m2));
+      d = 1 + an * d; if (Math.abs(d) < 1e-300) d = 1e-300;
+      c = 1 + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+      d = 1 / d; h *= d * c;
+      an = -(aa + m) * (aa + bb + m) * xx / ((aa + m2) * (aa + m2 + 1));
+      d = 1 + an * d; if (Math.abs(d) < 1e-300) d = 1e-300;
+      c = 1 + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+      d = 1 / d;
+      const delta = d * c;
+      h *= delta;
+      if (Math.abs(delta - 1) < 1e-14) break;
+    }
+    return h;
+  };
+  if (x < (a + 1) / (a + b + 2)) return front * cf(x, a, b) / a;
+  return 1 - front * cf(1 - x, b, a) / b;
+}
+function erf(x) { const v = gammaP(0.5, x * x); return x >= 0 ? v : -v; }
+function normPdf(x, mu = 0, sigma = 1) { return Math.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * Math.sqrt(2 * Math.PI)); }
+function normCdf(x, mu = 0, sigma = 1) { return 0.5 * (1 + erf((x - mu) / (sigma * Math.SQRT2))); }
+// Invert any increasing function by bisection (used for quantiles when no formula exists).
+function bisect(f, target, lo, hi) {
+  for (let i = 0; i < 200; i++) { const mid = (lo + hi) / 2; if (f(mid) < target) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+function linspace(a, b, n) { const out = []; for (let i = 0; i < n; i++) out.push(a + (b - a) * i / (n - 1)); return out; }
+
+
+function gauss() { let u = 0, v = 0; while (u === 0) u = Math.random(); while (v === 0) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function expo() { return -Math.log(1 - Math.random()); }
+function boxOut(values, id) {
+  const box = document.getElementById(id); box.innerHTML = "";
+  for (const [name, value] of Object.entries(values)) {
+    const cell = document.createElement("div"); cell.className = "readout";
+    const text = typeof value === "string" ? value : (Number.isInteger(value) ? value.toLocaleString("en-US") : (Math.abs(value) < 1e-3 && value !== 0 ? value.toExponential(2) : (Math.abs(value) < 0.1 && value !== 0 ? value.toPrecision(3) : fmt(value, 4))));
+    cell.innerHTML = `<div class="name">${name}</div><div class="value">${text}</div>`; box.appendChild(cell);
+  }
+}
+function histo(vals, lo, hi, bins) {
+  const w = (hi - lo) / bins, c = new Array(bins).fill(0);
+  for (const v of vals) { const k = Math.floor((v - lo) / w); if (k >= 0 && k < bins) c[k]++; }
+  return { xs: c.map((_, i) => lo + (i + 0.5) * w), ys: c.map(x => x / (vals.length * w)), w };
+}
+function momentsOf(v) {
+  const n = v.length; let m = 0; for (const x of v) m += x; m /= n;
+  let s2 = 0, s3 = 0, s4 = 0; for (const x of v) { const d = x - m; s2 += d * d; s3 += d * d * d; s4 += d * d * d * d; }
+  s2 /= n; return { mean: m, sd: Math.sqrt(s2), skew: s3 / n / Math.pow(s2, 1.5), kurt: s4 / n / (s2 * s2) - 3 };
+}
+function quantileOf(arr, q) { const s = Float64Array.from(arr).sort(); const pos = (s.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos); return s[lo] + (s[hi] - s[lo]) * (pos - lo); }
+function lbinom(n, k) { return lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1); }
+function binomPmf(k, n, p) { if (p <= 0) return k === 0 ? 1 : 0; if (p >= 1) return k === n ? 1 : 0; return Math.exp(lbinom(n, k) + k * Math.log(p) + (n - k) * Math.log(1 - p)); }
+function overlayChart(svg, h, pdf, lo, hi, title, xlabel) {
+  const gx = linspace(lo, hi, 160);
+  drawChart(svg, { title, xlabel, ylabel: "density", xrange: [lo, hi], series: [
+    { kind: "bar", xs: h.xs, ys: h.ys, color: "var(--sim)", width: h.w * 0.95, opacity: 0.6, label: "simulated" },
+    { kind: "line", xs: gx, ys: gx.map(pdf), color: "var(--highlight)", label: "theory" }] });
+}
+
+
+function gamRnd(a, scale) { if (a < 1) return gamRnd(a + 1, scale) * Math.pow(Math.random(), 1 / a); const d = a - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { let x, v; do { x = gauss(); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = Math.random(); if (Math.log(u) < 0.5 * x * x + d - d * v + d * Math.log(v)) return d * v * scale; } }
+function poisRnd(l) { if (l > 60) return Math.max(0, Math.round(l + Math.sqrt(l) * gauss())); const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1; }
+function nelder(f, x0, step, iters) {
+  const n = x0.length; let pts = [x0.slice()]; for (let i = 0; i < n; i++) { const p = x0.slice(); p[i] += step; pts.push(p); }
+  let vals = pts.map(f);
+  for (let it = 0; it < iters; it++) {
+    const ord = vals.map((v, i) => i).sort((i, j) => vals[i] - vals[j]); pts = ord.map(i => pts[i]); vals = ord.map(i => vals[i]);
+    if (Math.abs(vals[n] - vals[0]) < 1e-11) break;
+    const cen = pts[0].map((_, k) => { let s = 0; for (let i = 0; i < n; i++) s += pts[i][k]; return s / n; });
+    const pt = (c) => cen.map((v, k) => v + c * (pts[n][k] - v));
+    const xr = pt(-1), fr = f(xr);
+    if (fr < vals[0]) { const xe = pt(-2), fe = f(xe); if (fe < fr) { pts[n] = xe; vals[n] = fe; } else { pts[n] = xr; vals[n] = fr; } }
+    else if (fr < vals[n - 1]) { pts[n] = xr; vals[n] = fr; }
+    else { const xc = pt(fr < vals[n] ? -0.5 : 0.5), fc = f(xc); if (fc < Math.min(fr, vals[n])) { pts[n] = xc; vals[n] = fc; } else { for (let i = 1; i <= n; i++) { pts[i] = pts[i].map((v, k) => pts[0][k] + 0.5 * (v - pts[0][k])); vals[i] = f(pts[i]); } } }
+  }
+  const b = vals.indexOf(Math.min(...vals)); return { x: pts[b], f: vals[b] };
+}
+function main() {
+  const el = id => document.getElementById(id), num = id => Number(el(id).value);
+  const post = (m0, tau, sg, y, n) => { const w = tau * tau / (tau * tau + sg * sg / n); return { w, m: m0 + w * (y - m0), s: Math.sqrt(w * sg * sg / n) }; };
+  function showA() {
+    const m0 = num("m0"), tau = num("tau"), sg = num("sg"), y = num("yb"), n = Math.max(1, Math.floor(num("nn"))), thr = num("thr"), p = post(m0, tau, sg, y, n);
+    boxOut({ "weight on the product's own average": p.w, "prior worth (reviews)": sg * sg / (tau * tau), "posterior mean": p.m, "posterior SD": p.s, "90% interval": (p.m - 1.645 * p.s).toFixed(3) + " to " + (p.m + 1.645 * p.s).toFixed(3),
+      "overstatement of the raw average": y - p.m, "P(quality above threshold)": 1 - normCdf((thr - p.m) / p.s), "raw average: SD of its error": sg / Math.sqrt(n) }, "aOut");
+    const lo = Math.min(m0 - 3 * tau, y - 0.2, p.m - 3 * p.s), hi = Math.max(m0 + 3 * tau, y + 0.2, p.m + 3 * p.s), xs = linspace(lo, hi, 300);
+    drawChart(el("aChart"), { title: "Prior, posterior and the raw average", xlabel: "true quality", ylabel: "density", xrange: [lo, hi], series: [
+      { kind: "line", xs, ys: xs.map(x => normPdf(x, m0, tau)), color: "var(--neutral)", label: "population (prior)" }, { kind: "line", xs, ys: xs.map(x => normPdf(x, p.m, p.s)), color: "var(--highlight)", label: "posterior" },
+      { kind: "line", xs: [y, y], ys: [0, normPdf(m0, m0, tau)], color: "var(--sim)", label: "raw average" }] });
+    const ns = []; for (let k = 1; k <= 300; k++) ns.push(k);
+    drawChart(el("bChart"), { title: "Posterior mean of this raw average as reviews accumulate", xlabel: "number of reviews", ylabel: "posterior mean", xrange: [1, 300], series: [
+      { kind: "line", xs: ns, ys: ns.map(k => post(m0, tau, sg, y, k).m), color: "var(--highlight)" }, { kind: "line", xs: [1, 300], ys: [y, y], color: "var(--sim)" }, { kind: "points", xs: [n], ys: [p.m], color: "var(--main)" }] });
+  }
+  ["m0", "tau", "sg", "yb", "nn", "thr"].forEach(i => el(i).addEventListener("change", showA)); showA();
+
+  function showC() {
+    const m0 = num("m0"), tau = num("tau"), sg = num("sg"), a = post(m0, tau, sg, num("ya"), Math.max(1, num("na"))), c = post(m0, tau, sg, num("yc"), Math.max(1, num("nc")));
+    const pr = 1 - normCdf((c.m - a.m) / Math.hypot(a.s, c.s));
+    boxOut({ "A: weight": a.w, "A: posterior mean": a.m, "A: posterior SD": a.s, "C: weight": c.w, "C: posterior mean": c.m, "C: posterior SD": c.s, "P(A better than C)": pr, "better by raw average": num("ya") > num("yc") ? "A" : "C", "better by posterior mean": a.m > c.m ? "A" : "C" }, "cOut");
+    const lo = Math.min(a.m - 3.5 * a.s, c.m - 3.5 * c.s), hi = Math.max(a.m + 3.5 * a.s, c.m + 3.5 * c.s), xs = linspace(lo, hi, 300);
+    drawChart(el("cChart"), { title: "Posterior of the true quality", xlabel: "true quality", ylabel: "density", xrange: [lo, hi], series: [
+      { kind: "line", xs, ys: xs.map(x => normPdf(x, a.m, a.s)), color: "var(--sim)", label: "A" }, { kind: "line", xs, ys: xs.map(x => normPdf(x, c.m, c.s)), color: "var(--main)", label: "C" }] });
+  }
+  ["ya", "na", "yc", "nc", "m0", "tau", "sg"].forEach(i => el(i).addEventListener("change", showC)); showC();
+
+  function market() {
+    const K = Number(el("kk").value), m0 = num("m0"), tau = num("tau"), sg = num("sg"), th = [], n = [], yb = [];
+    for (let i = 0; i < K; i++) { const t = m0 + tau * gauss(), k = Math.min(600, 1 + poisRnd(gamRnd(0.6, 25 / 0.6))); th.push(t); n.push(k); yb.push(t + sg / Math.sqrt(k) * gauss()); }
+    const nll = q => { const t2 = Math.exp(2 * q[1]); let L = 0; for (let i = 0; i < K; i++) { const s = t2 + sg * sg / n[i]; L += Math.log(s) + (yb[i] - q[0]) * (yb[i] - q[0]) / s; } return 0.5 * L; };
+    const fit = nelder(nll, [yb.reduce((s, v) => s + v, 0) / K, Math.log(0.3)], 0.3, 500), mh = fit.x[0], th_ = Math.exp(fit.x[1]);
+    const pm = yb.map((y, i) => post(mh, th_, sg, y, n[i]).m), top = sc => sc.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 10).map(x => x[1]);
+    const orc = new Set(top(th)), tr = top(yb), tp = top(pm), mean = ids => ids.reduce((s, i) => s + th[i], 0) / 10, med = ids => { const v = ids.map(i => n[i]).sort((a, b) => a - b); return (v[4] + v[5]) / 2; };
+    const mse = e => e.reduce((s, v, i) => s + (v - th[i]) * (v - th[i]), 0) / K, over = ids => ids.filter(i => orc.has(i)).length;
+    boxOut({ ["estimated mu0 (true " + m0 + ")"]: mh, ["estimated tau (true " + tau + ")"]: th_, "MSE raw average": mse(yb), "MSE posterior mean": mse(pm),
+      "raw top 10: true quality": mean(tr), "raw top 10: median reviews": med(tr), "raw top 10: truly in the best 10": over(tr),
+      "posterior top 10: true quality": mean(tp), "posterior top 10: median reviews": med(tp), "posterior top 10: truly in the best 10": over(tp), "oracle top 10: true quality": mean([...orc]) }, "sOut");
+    drawChart(el("sChart"), { title: "Raw average against number of reviews (x = reviews)", xlabel: "number of reviews (capped at 150 in the plot)", ylabel: "raw average", xrange: [0, 150], series: [
+      { kind: "points", xs: n.map(v => Math.min(v, 150)), ys: yb.map(v => Math.max(v, 0)), color: "var(--neutral)", label: "products" },
+      { kind: "points", xs: tr.map(i => Math.min(n[i], 150)), ys: tr.map(i => Math.max(yb[i], 0)), color: "var(--sim)", label: "raw top 10" }, { kind: "points", xs: tp.map(i => Math.min(n[i], 150)), ys: tp.map(i => Math.max(yb[i], 0)), color: "var(--highlight)", label: "posterior top 10" }] });
+  }
+  el("gos").addEventListener("click", market); setTimeout(market, 80);
+
+  const ys = []; for (let i = 0; i <= 30; i++) ys.push(2 + 0.1 * i); const ns = [1, 2, 3, 5, 8, 13, 20, 35, 60, 100, 200, 400];
+  const Z = ns.map(n => ys.map(y => { const w = 0.16 / (0.16 + 1 / n); return 3.8 + w * (y - 3.8); }));
+  loadPlotlyThen(() => Plotly.newPlot("plot3d", [{ type: "surface", x: ys, y: ns.map(n => Math.log10(n)), z: Z, colorscale: "Viridis", showscale: false }],
+    { margin: { l: 0, r: 0, t: 30, b: 0 }, title: { text: "Posterior mean rating" }, scene: { xaxis: { title: "raw average" }, yaxis: { title: "log10 reviews" }, zaxis: { title: "posterior mean" } } }, { responsive: true }));
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  main();
+  if (window.renderMathInElement) { renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }] }); }
+});
+</script>
+</body>
+</html>

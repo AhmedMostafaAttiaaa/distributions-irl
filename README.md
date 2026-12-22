@@ -1,15 +1,46 @@
 # Probability Distributions Study Book
 
 A self-study course on probability distributions and how they are used in statistics, data science, ML and AI.
-Every lesson has a Jupyter notebook (theory, derivations, 2D and 3D plots, simulation, a worked real-world example)
-and a lightweight interactive HTML page.
+It has **111 lessons** in 15 modules. Every lesson has:
+
+- a **Jupyter notebook**: intuition, full derivations, 2D and 3D plots, simulation against theory, a `scipy.stats` cheat sheet, worked examples solved by hand, in code and by simulation, and exercises with solutions;
+- a **lightweight interactive page** (one HTML file, under 150 KB): sliders, live charts, calculators and the same worked examples.
+
+A searchable book index (`index.html`) and a merged glossary of about 875 terms (`glossary.html`) tie everything together.
 
 ## Where to start
 
-- **New to probability?** Start with Module 0A (`module_0a_basics`, six short lessons: events, counting, the rules of probability, conditional probability, trees and Bayes, and a first look at random variables). Then continue with Module 00.
-- **Already comfortable with basic probability?** Start at Module 00 (random variables, expectation, joint distributions) and go in order.
+- **New to probability?** Start with Module 0A (six short lessons), then continue with Module 00.
+- **Comfortable with basic probability?** Start at Module 00 and go in order, or jump to any module from the index.
+- **Just want to browse?** Open `index.html`. It has search, module summaries and reading paths.
 
-## Set up
+## Modules
+
+| Module | Topic | Lessons |
+|---|---|---|
+| [0A](module_0a_basics/) | Basics: events, counting, rules of probability, conditional probability, trees and Bayes, random variables | 6 |
+| [00](module_00_foundations/) | Foundations: random variables, expectation, joint and conditional, transformations, Bayes | 5 |
+| [01](module_01_discrete/) | Discrete distributions (Binomial, Poisson, Geometric, Hypergeometric, Multinomial, Zipf) | 7 |
+| [02](module_02_continuous/) | Continuous distributions (Normal, Lognormal, Gamma, Beta, Weibull, heavy tails, t, chi-square, F, von Mises) | 10 |
+| [03](module_03_multivariate/) | Multivariate Normal, Dirichlet, Gaussian mixtures, copulas | 4 |
+| [04](module_04_relationships/) | Relationships between distributions, limits and approximations | 2 |
+| [05](module_05_sampling/) | Sampling and limit theorems: LLN, CLT, bootstrap, concentration, delta method, extremes | 8 |
+| [06](module_06_inference/) | Statistical inference: estimation, intervals, tests, multiple testing, A/B testing | 10 |
+| [07](module_07_bayesian/) | Bayesian thinking: conjugates, credible intervals, MCMC, Thompson sampling | 4 |
+| [08](module_08_information/) | Information theory: entropy, KL, Wasserstein, mutual information | 4 |
+| [09](module_09_probabilistic_models/) | Probabilistic modelling: GLMs, naive Bayes, VAEs, diffusion, Gaussian processes, uncertainty | 14 |
+| [10](module_10_model_evaluation/) | Model evaluation: confusion matrix, ROC, calibration, residuals | 8 |
+| [11](module_11_data_practice/) | Data science in practice: EDA, fitting, drift, imbalance, survival, queueing | 9 |
+| [12](module_12_sampling_algorithms/) | Sampling algorithms: inverse transform, rejection, importance, MCMC variants | 10 |
+| [13](module_13_capstone_projects/) | Capstone projects: A/B test, spam filter, fraud detector, bandits, VAE, forecasting, churn, ratings, risk, language-model sampling | 10 |
+
+## How to open the lessons
+
+- **Interactive pages:** double-click `module_XX_slug/html/*.html`, or start from `index.html`. They work from `file://`; internet access is needed for the formula rendering (KaTeX) and the 3D charts (Plotly).
+- **Notebooks:** open `module_XX_slug/notebooks/*.ipynb` in VS Code or JupyterLab. Outputs are saved, so they read without running. To re-run one:
+  `jupyter nbconvert --to notebook --execute --inplace <notebook>`.
+
+## Set up (only to run the notebooks)
 
 ```bash
 python -m venv .venv
@@ -17,16 +48,12 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## How to open the lessons
-
-- Notebooks: open `module_XX_slug/notebooks/*.ipynb` in VS Code or JupyterLab.
-  Check that one runs top to bottom with `jupyter nbconvert --to notebook --execute --inplace <notebook>`.
-- Interactive pages: double-click `module_XX_slug/html/*.html` (works from `file://`, internet needed for KaTeX and the 3D charts).
-- Book index: open `index.html`.
+Some modules list extra needs in their own `README.md`. Datasets are documented in each module's `data/README.md`, with a `download_data.py` where a download is needed.
 
 ## Layout
 
-- `common/style.py`: color palette and plot settings only.
-- `templates/`: skeletons for new lesson notebooks and HTML pages.
-- `module_XX_slug/`: notebooks, html, data and a glossary per module.
-- `plan.md`: progress tracker. `CLAUDE.md`: working rules for this project.
+- `index.html`, `glossary.html`: the book front matter, generated by `tools/build_book.py` from the module folders.
+- `module_XX_slug/`: `notebooks/`, `html/`, `data/`, `figures/`, a `README.md` and a `glossary.md` per module.
+- `common/style.py`: colour palette and plot settings only.
+- `templates/`: skeletons for new lesson notebooks and pages.
+- `tools/`: `build_book.py` (index and glossary) and `link_book.py` (navigation links between lessons).

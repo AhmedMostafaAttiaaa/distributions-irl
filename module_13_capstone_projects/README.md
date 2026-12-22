@@ -14,6 +14,7 @@ End-to-end projects that combine the tools of the earlier modules: each one goes
 | 13_06 Demand forecasting with count models | [notebook](notebooks/13_06_demand_forecasting_count_models.ipynb) | [page](html/13_06_demand_forecasting_count_models.html) | done |
 | 13_07 Customer churn and lifetime value | [notebook](notebooks/13_07_customer_churn_survival.ipynb) | [page](html/13_07_customer_churn_survival.html) | done |
 | 13_08 Hierarchical ratings and shrinkage | [notebook](notebooks/13_08_hierarchical_ratings_shrinkage.ipynb) | [page](html/13_08_hierarchical_ratings_shrinkage.html) | done |
+| 13_09 Risk simulation: Value at Risk and expected shortfall | [notebook](notebooks/13_09_risk_simulation_var.ipynb) | [page](html/13_09_risk_simulation_var.html) | done |
 
 ## Contents of the folders
 

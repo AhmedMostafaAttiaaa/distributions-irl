@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13_09 Risk simulation: Value at Risk and expected shortfall | Probability Distributions Book</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+/* ---------- Theme: colorblind-safe Okabe-Ito colors, light and dark ---------- */
+:root {
+  --bg: #ffffff; --panel: #f6f7f9; --text: #1b1f24; --muted: #5b636d; --border: #d8dce1;
+  --main: #0072B2;      /* theoretical curve */
+  --sim: #E69F00;       /* simulated samples */
+  --highlight: #D55E00; --third: #009E73; /* shaded region */
+  --grid: #e3e6ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171a; --panel: #1d2126; --text: #e8eaed; --muted: #9aa3ad; --border: #343a41;
+    --main: #56B4E9; --sim: #E69F00; --highlight: #F08A4B; --third: #2FD0A0; --grid: #2b3036;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 0 16px 48px; }
+h1 { font-size: 1.7rem; margin: 20px 0 4px; }
+h2 { font-size: 1.2rem; margin: 28px 0 10px; }
+p, li { color: var(--text); }
+.muted { color: var(--muted); }
+
+/* ---------- Navigation bar ---------- */
+nav.topnav { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap;
+  padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--panel); }
+nav.topnav a { color: var(--main); text-decoration: none; font-weight: 600; }
+nav.topnav a:hover { text-decoration: underline; }
+nav.topnav .disabled { color: var(--muted); }
+
+/* ---------- Cards and layout ---------- */
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 720px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+/* ---------- Sliders ---------- */
+.slider-row { display: grid; grid-template-columns: 90px 1fr 70px; align-items: center; gap: 10px; margin: 6px 0; }
+.slider-row label { font-weight: 600; }
+.slider-row output { text-align: right; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--main); }
+input[type=number] { width: 80px; padding: 4px 6px; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px; }
+button { background: var(--main); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px;
+  font: inherit; font-weight: 600; cursor: pointer; }
+button.secondary { background: transparent; color: var(--main); border: 1px solid var(--main); }
+@media (prefers-color-scheme: dark) { button { color: #0b0d0f; } }
+
+/* ---------- Readouts ---------- */
+.readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.readout { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+.readout .name { color: var(--muted); font-size: 0.8rem; }
+.readout .value { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- Charts (SVG) ---------- */
+svg.chart { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
+svg.chart text { fill: var(--muted); font-size: 12px; font-family: inherit; }
+svg.chart .title { fill: var(--text); font-size: 14px; font-weight: 600; }
+svg.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+svg.chart .axisline { stroke: var(--muted); stroke-width: 1; }
+.plot3d { width: 100%; height: 420px; }
+.cards3 .card h3 { margin: 0 0 6px; font-size: 1rem; }
+footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+footer a { color: var(--main); }
+
+
+.plain { border-left: 4px solid var(--main); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 8px 0; }
+.controls label { display: inline-flex; gap: 6px; align-items: center; }
+select, input[type=number] { padding: 5px 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; }
+svg.chart { width: 100%; height: auto; display: block; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <a href="../../index.html">Book index</a>
+  <a href="13_08_hierarchical_ratings_shrinkage.html">&larr; Previous lesson</a>
+  <a class="disabled" href="#">Next lesson &rarr;</a>
+</nav>
+<main>
+<h1>13_09 Risk simulation: Value at Risk and expected shortfall</h1>
+<p class="muted">Heavy tails, joint crashes, the sampling error of a quantile and backtests that look at both the count and the clustering of violations.</p>
+<section class="card"><h2 style="margin-top:0">Key ideas</h2><p>$\mathrm{VaR}_\alpha=q_\alpha(L)$, $\mathrm{ES}_\alpha=E[L\mid L\ge\mathrm{VaR}_\alpha]$. Normal: $z\sigma$, $\sigma\varphi(z)/(1-\alpha)$. Student-t with scale $s=\sigma\sqrt{(\nu-2)/\nu}$: VaR $=s\,t_{\nu,\alpha}$, ES $=s\,\frac{f_\nu(t)}{1-\alpha}\frac{\nu+t^2}{\nu-1}$. A multivariate-t portfolio is a one-dimensional t. Quantile SE $=\sqrt{p(1-p)/n}/f(q)$. Kupiec and Christoffersen: $\chi^2_1$.</p></section>
+<section class="card plain"><h2 style="margin-top:0">In plain words</h2><ul>
+<li><strong>VaR is a threshold, ES the average beyond it:</strong> two tail models can agree on the first within 14 % and differ by 38 % on the second.</li>
+<li><strong>Diversification is the same in the normal and the t,</strong> but the probability that several assets crash on the same day is far higher in the t.</li>
+<li><strong>A 250-day 99 % VaR is a noisy number:</strong> its standard error is about a fifth of its value, and it is on average too low.</li>
+<li><strong>A good VaR is exceeded on the right number of days and not in bunches:</strong> a static window fails in storms, a volatility-updated model passes much more often.</li>
+<li><strong>Limits need a buffer:</strong> the estimation error of the VaR is part of the risk.</li></ul></section>
+
+<section id="varPanel">
+  <h2>Same standard deviation, two tails</h2>
+  <div class="card">
+    <p>One position with a one-day standard deviation $\sigma$. The normal and the Student-t model (with $\nu$ degrees of freedom and the same variance) are compared on VaR, expected shortfall and the probability of a given loss.</p>
+    <div class="controls">
+      <label>position <input type="number" id="pv" value="1000000" min="1" step="10000" style="width:100px"></label>
+      <label>daily SD % <input type="number" id="sd" value="1.2" min="0.05" step="0.1" style="width:70px"></label>
+      <label>degrees of freedom $\nu$ <input type="number" id="nu" value="4" min="2.2" step="0.5" style="width:70px"></label>
+      <label>confidence % <input type="number" id="cl" value="99" min="90" max="99.99" step="0.5" style="width:70px"></label>
+      <label>loss to check % <input type="number" id="xl" value="5" min="0.1" step="0.5" style="width:70px"></label>
+    </div>
+    <div class="readouts" id="aOut"></div>
+    <svg class="chart" id="aChart" viewBox="0 0 480 300"></svg>
+    <svg class="chart" id="bChart" viewBox="0 0 480 300"></svg>
+  </div>
+</section>
+<section>
+  <h2>A four-asset portfolio: diversification and the joint crash</h2>
+  <div class="card">
+    <p>Weights 35, 25, 25, 15 %, daily SDs 1.0, 1.3, 1.8, 2.2 %, correlations 0.2 to 0.6, value 1,000,000 (the notebook's desk), with $\nu$ and the confidence level from above. The page also draws 400,000 days and counts how often assets 3 and 4 both fall below their own 1 % quantile on the same day.</p>
+    <div class="controls"><button id="gop" type="button">Simulate</button></div>
+    <div class="readouts" id="pOut"></div>
+    <svg class="chart" id="pChart" viewBox="0 0 480 300"></svg>
+  </div>
+</section>
+<section>
+  <h2>How precise is a historical VaR?</h2>
+  <div class="card">
+    <p>The empirical quantile from $n$ days has standard error $\sqrt{p(1-p)/n}/f(q)$ ($p=1-$confidence, $f$ the density at the quantile). Choose the window and simulate 1,000 windows for the portfolio loss.</p>
+    <div class="controls"><label>days of history $n$ <select id="nw"><option>100</option><option selected>250</option><option>500</option><option>1000</option><option>2500</option></select></label><button id="gow" type="button">Simulate 1,000 windows</button></div>
+    <div class="readouts" id="wOut"></div>
+    <svg class="chart" id="wChart" viewBox="0 0 480 300"></svg>
+  </div>
+</section>
+<section>
+  <h2>Backtest on a volatile path</h2>
+  <div class="card">
+    <p>A 2,000-day path with volatility clustering (GARCH(1,1), $\alpha=0.08$, $\beta=0.90$, $t_5$ innovations). Three rolling 99 % VaR methods are compared on days 251 to 2,000: the normal (window SD), the historical quantile (250 days) and the EWMA-t ($\lambda=0.94$). Violations are counted and tested (Kupiec for the frequency, Christoffersen for the independence).</p>
+    <div class="controls"><button id="gob" type="button">New path</button></div>
+    <div class="readouts" id="bOut"></div>
+    <svg class="chart" id="btChart" viewBox="0 0 480 300"></svg>
+  </div>
+</section>
+<section>
+  <h2>3D view: how much the normal understates the ES</h2>
+  <div class="card"><div id="plot3d" class="plot3d"></div></div>
+  <p class="muted">Ratio ES(t) / ES(normal) at equal variance, over the confidence level (90 % to 99.95 %) and the degrees of freedom (3 to 50). It is largest for a heavy tail and a high level, and below 1 at 90 % for large $\nu$. Plotly is loaded from a CDN only on this page.</p>
+</section>
+
+<section>
+  <h2>Where it is used</h2>
+  <div class="grid3 cards3">
+    <div class="card"><h3>Statistics</h3><p>Quantile estimation and its standard error, elliptical distributions and tail dependence, likelihood-ratio tests for violations, coherent risk measures.</p></div>
+    <div class="card"><h3>Data science</h3><p>Market, credit and operational risk, regulatory capital (VaR and ES), margin models, risk limits and stress tests.</p></div>
+    <div class="card"><h3>ML and AI</h3><p>Quantile regression, calibration of predictive distributions, CVaR objectives in reinforcement learning, simulation of rare failures.</p></div>
+  </div>
+</section>
+<footer>Matching notebook: <a href="../notebooks/13_09_risk_simulation_var.ipynb">notebooks/13_09_risk_simulation_var.ipynb</a></footer>
+</main>
+<script>
+"use strict";
+/* =====================================================================
+   SECTION A. MATH HELPERS (small, readable, no libraries)
+   ===================================================================== */
+
+// log(n!) using a running sum; fine for the sizes used in these lessons.
+function logFactorial(n) {
+  let total = 0;
+  for (let i = 2; i <= n; i++) total += Math.log(i);
+  return total;
+}
+
+// Binomial PMF computed in log space so large n does not overflow.
+function binomPmf(k, n, p) {
+  if (k < 0 || k > n) return 0;
+  if (p === 0) return k === 0 ? 1 : 0;
+  if (p === 1) return k === n ? 1 : 0;
+  const logChoose = logFactorial(n) - logFactorial(k) - logFactorial(n - k);
+  return Math.exp(logChoose + k * Math.log(p) + (n - k) * Math.log(1 - p));
+}
+
+// Turn an array of probabilities into running totals (the CDF).
+function cumulative(probs) {
+  const out = [];
+  let running = 0;
+  for (const p of probs) { running += p; out.push(running); }
+  return out;
+}
+
+// Mean, variance, std and skewness of a discrete distribution given as (xs, probs).
+function discreteMoments(xs, probs) {
+  let mean = 0;
+  for (let i = 0; i < xs.length; i++) mean += xs[i] * probs[i];
+  let variance = 0, third = 0;
+  for (let i = 0; i < xs.length; i++) {
+    const d = xs[i] - mean;
+    variance += d * d * probs[i];
+    third += d * d * d * probs[i];
+  }
+  const std = Math.sqrt(variance);
+  const skew = std > 0 ? third / (std * std * std) : 0;
+  return { mean, variance, std, skew };
+}
+
+// Sample from a discrete distribution by inverting the CDF (xs sorted ascending).
+function sampleDiscrete(xs, cdf, count) {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const u = Math.random();
+    let j = 0;
+    while (j < cdf.length - 1 && cdf[j] < u) j++;
+    out.push(xs[j]);
+  }
+  return out;
+}
+
+// Format a number for display.
+function fmt(x, digits = 4) { return Number.isFinite(x) ? x.toFixed(digits) : "n/a"; }
+
+/* =====================================================================
+   SECTION B. UI HELPERS: sliders and readouts
+   ===================================================================== */
+
+// Add a labelled slider to a container. Calls onChange(value) whenever it moves.
+function addSlider(container, { label, min, max, step, value, onChange }) {
+  const row = document.createElement("div");
+  row.className = "slider-row";
+  const name = document.createElement("label");
+  name.textContent = label;
+  const input = document.createElement("input");
+  Object.assign(input, { type: "range", min, max, step, value });
+  const out = document.createElement("output");
+  out.textContent = value;
+  input.addEventListener("input", () => { out.textContent = input.value; onChange(Number(input.value)); });
+  row.append(name, input, out);
+  container.appendChild(row);
+  return { get: () => Number(input.value) };
+}
+
+// Fill the readouts grid from an object like { Mean: 1.2, Variance: 3.4 }.
+function showReadouts(values) {
+  const box = document.getElementById("readouts");
+  box.innerHTML = "";
+  for (const [name, value] of Object.entries(values)) {
+    const cell = document.createElement("div");
+    cell.className = "readout";
+    cell.innerHTML = `<div class="name">${name}</div><div class="value">${typeof value === "string" ? value : fmt(value)}</div>`;
+    box.appendChild(cell);
+  }
+}
+
+/* =====================================================================
+   SECTION C. SVG CHART HELPERS
+   drawChart(svgElement, spec) where spec is:
+     { title, xlabel, ylabel,
+       series: [ { kind: "bar" | "line" | "step" | "points", xs, ys, color, label } ],
+       shade: [a, b]   // optional: highlight x values between a and b
+       xrange, yrange  // optional fixed ranges
+     }
+   ===================================================================== */
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svgEl(name, attrs, text) {
+  const node = document.createElementNS(SVG_NS, name);
+  for (const [key, value] of Object.entries(attrs || {})) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// Pick about 5 round tick values between lo and hi.
+function niceTicks(lo, hi) {
+  const span = hi - lo || 1;
+  const rawStep = span / 5;
+  const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  const options = [1, 2, 5, 10];
+  let step = magnitude;
+  for (const o of options) { if (o * magnitude >= rawStep) { step = o * magnitude; break; } }
+  const ticks = [];
+  for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) ticks.push(Number(t.toPrecision(10)));
+  return ticks;
+}
+
+function drawChart(svg, spec) {
+  const W = 480, H = 300;
+  const margin = { left: 52, right: 14, top: 34, bottom: 44 };
+  const plotW = W - margin.left - margin.right;
+  const plotH = H - margin.top - margin.bottom;
+  svg.innerHTML = "";
+
+  // Work out the data ranges from all series.
+  let xmin = Infinity, xmax = -Infinity, ymax = 0;
+  for (const s of spec.series) {
+    for (const x of s.xs) { xmin = Math.min(xmin, x); xmax = Math.max(xmax, x); }
+    for (const y of s.ys) ymax = Math.max(ymax, y);
+  }
+  if (spec.xrange) [xmin, xmax] = spec.xrange;
+  if (spec.yrange) ymax = spec.yrange[1];
+  ymax = ymax * 1.08 || 1;
+  const hasBars = spec.series.some(s => s.kind === "bar");
+  const pad = (hasBars && !spec.series.some(s => s.width)) ? 0.7 : 0;               // keep the first and last bar inside the axes
+  const x0 = xmin - pad, x1 = xmax + pad || 1;
+  const sx = x => margin.left + (x - x0) / (x1 - x0) * plotW;
+  const sy = y => margin.top + plotH - y / ymax * plotH;
+
+  // Title, grid and axes.
+  svg.appendChild(svgEl("text", { x: W / 2, y: 20, "text-anchor": "middle", class: "title" }, spec.title || ""));
+  for (const t of niceTicks(0, ymax)) {
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: W - margin.right, y1: sy(t), y2: sy(t), class: "gridline" }));
+    svg.appendChild(svgEl("text", { x: margin.left - 6, y: sy(t) + 4, "text-anchor": "end" }, String(t)));
+  }
+  for (const t of niceTicks(x0, x1)) {
+    svg.appendChild(svgEl("text", { x: sx(t), y: H - margin.bottom + 16, "text-anchor": "middle" }, String(t)));
+  }
+  svg.appendChild(svgEl("line", { x1: margin.left, x2: W - margin.right, y1: sy(0), y2: sy(0), class: "axisline" }));
+  svg.appendChild(svgEl("text", { x: W / 2, y: H - 6, "text-anchor": "middle" }, spec.xlabel || ""));
+  const yl = svgEl("text", { x: 14, y: H / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${H / 2})` }, spec.ylabel || "");
+  svg.appendChild(yl);
+
+  // Shaded region for the probability calculator.
+  if (spec.shade) {
+    const [a, b] = spec.shade;
+    svg.appendChild(svgEl("rect", { x: sx(a - (hasBars ? 0.5 : 0)), y: margin.top,
+      width: Math.max(0, sx(b + (hasBars ? 0.5 : 0)) - sx(a - (hasBars ? 0.5 : 0))), height: plotH,
+      fill: "var(--highlight)", opacity: 0.15 }));
+  }
+
+  // Area under a curve between a and b (continuous distributions): spec.fillUnder = [a, b]
+  if (spec.fillUnder) {
+    const curve = spec.series.find(s => s.kind === "line");
+    const regions = Array.isArray(spec.fillUnder[0]) ? spec.fillUnder : [spec.fillUnder];   // one [a, b] or several
+    for (const [a, b] of regions) {
+      const heightAt = x => {                          // curve height at x (linear interpolation; at a vertical edge take the top)
+        const exact = curve.ys.filter((_, i) => curve.xs[i] === x);
+        if (exact.length) return Math.max(...exact);
+        for (let i = 1; i < curve.xs.length; i++) {
+          if (x <= curve.xs[i] && curve.xs[i] > curve.xs[i - 1]) {
+            return curve.ys[i - 1] + (curve.ys[i] - curve.ys[i - 1]) * (x - curve.xs[i - 1]) / (curve.xs[i] - curve.xs[i - 1]);
+          }
+        }
+        return 0;
+      };
+      const left = Math.max(a, curve.xs[0]), right = Math.min(b, curve.xs[curve.xs.length - 1]);
+      let points = `${sx(left)},${sy(0)} ${sx(left)},${sy(heightAt(left))}`;
+      curve.xs.forEach((x, i) => { if (x > left && x < right) points += ` ${sx(x)},${sy(curve.ys[i])}`; });
+      points += ` ${sx(right)},${sy(heightAt(right))} ${sx(right)},${sy(0)}`;
+      svg.appendChild(svgEl("polygon", { points, fill: "var(--highlight)", opacity: 0.35 }));
+    }
+  }
+
+  // Draw each series.
+  const legendItems = [];
+  for (const s of spec.series) {
+    const color = s.color || "var(--main)";
+    if (s.kind === "bar") {
+      const barW = s.width ? Math.max(1, plotW / (x1 - x0) * s.width) : Math.max(1, plotW / (x1 - x0) * 0.8);   // s.width is in data units (histograms)
+      s.xs.forEach((x, i) => {
+        const inside = spec.shade && x >= spec.shade[0] && x <= spec.shade[1];
+        svg.appendChild(svgEl("rect", { x: sx(x) - barW / 2, y: sy(s.ys[i]), width: barW,
+          height: Math.max(0, sy(0) - sy(s.ys[i])), fill: inside ? "var(--highlight)" : color,
+          opacity: s.opacity || 0.9 }));
+      });
+    } else if (s.kind === "points") {
+      s.xs.forEach((x, i) => svg.appendChild(svgEl("circle", { cx: sx(x), cy: sy(s.ys[i]), r: 3, fill: color })));
+    } else {
+      let d = "";
+      s.xs.forEach((x, i) => {
+        if (s.kind === "step" && i > 0) d += ` L${sx(x)},${sy(s.ys[i - 1])}`;
+        d += (i === 0 ? "M" : " L") + `${sx(x)},${sy(s.ys[i])}`;
+      });
+      svg.appendChild(svgEl("path", { d, fill: "none", stroke: color, "stroke-width": 2.2 }));
+    }
+    if (s.label) legendItems.push({ label: s.label, color });
+  }
+  legendItems.forEach((item, i) => {
+    const lx = W - margin.right - 130, ly = margin.top + 6 + i * 16;
+    svg.appendChild(svgEl("rect", { x: lx, y: ly - 8, width: 12, height: 10, fill: item.color }));
+    svg.appendChild(svgEl("text", { x: lx + 18, y: ly + 1 }, item.label));
+  });
+}
+
+// Log-log scatter/line chart for power laws. spec: { title, xlabel, ylabel, series: [{kind: "points"|"line", xs, ys, color, label}] }
+// Axes show decades (1, 10, 100, ...); all x and y values must be positive.
+function drawLogLog(svg, spec) {
+  const W = 480, H = 300;
+  const margin = { left: 52, right: 14, top: 34, bottom: 44 };
+  const plotW = W - margin.left - margin.right, plotH = H - margin.top - margin.bottom;
+  svg.innerHTML = "";
+  let xlo = Infinity, xhi = -Infinity, ylo = Infinity, yhi = -Infinity;
+  for (const s of spec.series) {
+    s.xs.forEach((x, i) => {
+      if (x > 0 && s.ys[i] > 0) {
+        xlo = Math.min(xlo, Math.log10(x)); xhi = Math.max(xhi, Math.log10(x));
+        ylo = Math.min(ylo, Math.log10(s.ys[i])); yhi = Math.max(yhi, Math.log10(s.ys[i]));
+      }
+    });
+  }
+  xlo = Math.floor(xlo); xhi = Math.max(Math.ceil(xhi), xlo + 1);
+  ylo = Math.floor(ylo); yhi = Math.max(Math.ceil(yhi), ylo + 1);
+  const sx = x => margin.left + (Math.log10(x) - xlo) / (xhi - xlo) * plotW;
+  const sy = y => margin.top + plotH - (Math.log10(y) - ylo) / (yhi - ylo) * plotH;
+  svg.appendChild(svgEl("text", { x: W / 2, y: 20, "text-anchor": "middle", class: "title" }, spec.title || ""));
+  for (let e = ylo; e <= yhi; e++) {
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: W - margin.right, y1: sy(Math.pow(10, e)), y2: sy(Math.pow(10, e)), class: "gridline" }));
+    svg.appendChild(svgEl("text", { x: margin.left - 6, y: sy(Math.pow(10, e)) + 4, "text-anchor": "end" }, "1e" + e));
+  }
+  for (let e = xlo; e <= xhi; e++) {
+    svg.appendChild(svgEl("line", { x1: sx(Math.pow(10, e)), x2: sx(Math.pow(10, e)), y1: margin.top, y2: margin.top + plotH, class: "gridline" }));
+    svg.appendChild(svgEl("text", { x: sx(Math.pow(10, e)), y: H - margin.bottom + 16, "text-anchor": "middle" }, "1e" + e));
+  }
+  svg.appendChild(svgEl("text", { x: W / 2, y: H - 6, "text-anchor": "middle" }, spec.xlabel || ""));
+  svg.appendChild(svgEl("text", { x: 14, y: H / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${H / 2})` }, spec.ylabel || ""));
+  spec.series.forEach((s, idx) => {
+    const color = s.color || "var(--main)";
+    if (s.kind === "points") {
+      s.xs.forEach((x, i) => { if (x > 0 && s.ys[i] > 0) svg.appendChild(svgEl("circle", { cx: sx(x), cy: sy(s.ys[i]), r: 2.2, fill: color })); });
+    } else {
+      let d = "";
+      s.xs.forEach((x, i) => { if (x > 0 && s.ys[i] > 0) d += (d === "" ? "M" : " L") + `${sx(x)},${sy(s.ys[i])}`; });
+      svg.appendChild(svgEl("path", { d, fill: "none", stroke: color, "stroke-width": 2.2 }));
+    }
+    if (s.label) {
+      svg.appendChild(svgEl("rect", { x: W - margin.right - 130, y: margin.top + idx * 16 - 2, width: 12, height: 10, fill: color }));
+      svg.appendChild(svgEl("text", { x: W - margin.right - 112, y: margin.top + idx * 16 + 7 }, s.label));
+    }
+  });
+}
+
+/* =====================================================================
+   SECTION D. OPTIONAL 3D (Plotly gl3d partial bundle, loaded on demand)
+   ===================================================================== */
+function loadPlotlyThen(callback) {
+  if (window.Plotly) { callback(); return; }
+  const script = document.createElement("script");
+  script.src = "https://cdn.plot.ly/plotly-gl3d-2.35.2.min.js";
+  script.onload = callback;
+  script.onerror = () => { document.getElementById("plot3d").textContent = "Could not load Plotly from the CDN (check your connection)."; };
+  document.head.appendChild(script);
+}
+
+
+
+/* =====================================================================
+   SECTION M. SPECIAL FUNCTIONS for continuous distributions (Numerical Recipes style, plain loops)
+   ===================================================================== */
+function lgamma(z) {                      // log Gamma(z), Lanczos approximation, z > 0
+  const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = z, tmp = z + 5.5;
+  tmp -= (z + 0.5) * Math.log(tmp);
+  let series = 1.000000000190015;
+  for (let j = 0; j < 6; j++) series += c[j] / ++y;
+  return -tmp + Math.log(2.5066282746310005 * series / z);
+}
+function gammaP(a, x) {                   // regularized lower incomplete gamma P(a, x)
+  if (x <= 0) return 0;
+  if (x < a + 1) {
+    let sum = 1 / a, term = sum;
+    for (let n = 1; n < 1000; n++) { term *= x / (a + n); sum += term; if (Math.abs(term) < Math.abs(sum) * 1e-14) break; }
+    return sum * Math.exp(-x + a * Math.log(x) - lgamma(a));
+  }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 1000; i++) {
+    const an = -i * (i - a);
+    b += 2;
+    d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300;
+    c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+    d = 1 / d;
+    const delta = d * c;
+    h *= delta;
+    if (Math.abs(delta - 1) < 1e-14) break;
+  }
+  return 1 - Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+function betaI(x, a, b) {                 // regularized incomplete beta I_x(a, b)
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const front = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+  const cf = (xx, aa, bb) => {
+    let c = 1, d = 1 - (aa + bb) * xx / (aa + 1);
+    if (Math.abs(d) < 1e-300) d = 1e-300;
+    d = 1 / d;
+    let h = d;
+    for (let m = 1; m < 1000; m++) {
+      const m2 = 2 * m;
+      let an = m * (bb - m) * xx / ((aa + m2 - 1) * (aa + m2));
+      d = 1 + an * d; if (Math.abs(d) < 1e-300) d = 1e-300;
+      c = 1 + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+      d = 1 / d; h *= d * c;
+      an = -(aa + m) * (aa + bb + m) * xx / ((aa + m2) * (aa + m2 + 1));
+      d = 1 + an * d; if (Math.abs(d) < 1e-300) d = 1e-300;
+      c = 1 + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+      d = 1 / d;
+      const delta = d * c;
+      h *= delta;
+      if (Math.abs(delta - 1) < 1e-14) break;
+    }
+    return h;
+  };
+  if (x < (a + 1) / (a + b + 2)) return front * cf(x, a, b) / a;
+  return 1 - front * cf(1 - x, b, a) / b;
+}
+function erf(x) { const v = gammaP(0.5, x * x); return x >= 0 ? v : -v; }
+function normPdf(x, mu = 0, sigma = 1) { return Math.exp(-0.5 * ((x - mu) / sigma) ** 2) / (sigma * Math.sqrt(2 * Math.PI)); }
+function normCdf(x, mu = 0, sigma = 1) { return 0.5 * (1 + erf((x - mu) / (sigma * Math.SQRT2))); }
+// Invert any increasing function by bisection (used for quantiles when no formula exists).
+function bisect(f, target, lo, hi) {
+  for (let i = 0; i < 200; i++) { const mid = (lo + hi) / 2; if (f(mid) < target) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+function linspace(a, b, n) { const out = []; for (let i = 0; i < n; i++) out.push(a + (b - a) * i / (n - 1)); return out; }
+
+
+function gauss() { let u = 0, v = 0; while (u === 0) u = Math.random(); while (v === 0) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function expo() { return -Math.log(1 - Math.random()); }
+function boxOut(values, id) {
+  const box = document.getElementById(id); box.innerHTML = "";
+  for (const [name, value] of Object.entries(values)) {
+    const cell = document.createElement("div"); cell.className = "readout";
+    const text = typeof value === "string" ? value : (Number.isInteger(value) ? value.toLocaleString("en-US") : (Math.abs(value) < 1e-3 && value !== 0 ? value.toExponential(2) : (Math.abs(value) < 0.1 && value !== 0 ? value.toPrecision(3) : fmt(value, 4))));
+    cell.innerHTML = `<div class="name">${name}</div><div class="value">${text}</div>`; box.appendChild(cell);
+  }
+}
+function histo(vals, lo, hi, bins) {
+  const w = (hi - lo) / bins, c = new Array(bins).fill(0);
+  for (const v of vals) { const k = Math.floor((v - lo) / w); if (k >= 0 && k < bins) c[k]++; }
+  return { xs: c.map((_, i) => lo + (i + 0.5) * w), ys: c.map(x => x / (vals.length * w)), w };
+}
+function momentsOf(v) {
+  const n = v.length; let m = 0; for (const x of v) m += x; m /= n;
+  let s2 = 0, s3 = 0, s4 = 0; for (const x of v) { const d = x - m; s2 += d * d; s3 += d * d * d; s4 += d * d * d * d; }
+  s2 /= n; return { mean: m, sd: Math.sqrt(s2), skew: s3 / n / Math.pow(s2, 1.5), kurt: s4 / n / (s2 * s2) - 3 };
+}
+function quantileOf(arr, q) { const s = Float64Array.from(arr).sort(); const pos = (s.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos); return s[lo] + (s[hi] - s[lo]) * (pos - lo); }
+function lbinom(n, k) { return lgamma(n + 1) - lgamma(k + 1) - lgamma(n - k + 1); }
+function binomPmf(k, n, p) { if (p <= 0) return k === 0 ? 1 : 0; if (p >= 1) return k === n ? 1 : 0; return Math.exp(lbinom(n, k) + k * Math.log(p) + (n - k) * Math.log(1 - p)); }
+function overlayChart(svg, h, pdf, lo, hi, title, xlabel) {
+  const gx = linspace(lo, hi, 160);
+  drawChart(svg, { title, xlabel, ylabel: "density", xrange: [lo, hi], series: [
+    { kind: "bar", xs: h.xs, ys: h.ys, color: "var(--sim)", width: h.w * 0.95, opacity: 0.6, label: "simulated" },
+    { kind: "line", xs: gx, ys: gx.map(pdf), color: "var(--highlight)", label: "theory" }] });
+}
+
+
+function gamRnd(a, scale) { if (a < 1) return gamRnd(a + 1, scale) * Math.pow(Math.random(), 1 / a); const d = a - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { let x, v; do { x = gauss(); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = Math.random(); if (Math.log(u) < 0.5 * x * x + d - d * v + d * Math.log(v)) return d * v * scale; } }
+const tCdf = (x, nu) => x === 0 ? 0.5 : (x > 0 ? 1 - 0.5 * betaI(nu / (nu + x * x), nu / 2, 0.5) : 0.5 * betaI(nu / (nu + x * x), nu / 2, 0.5));
+const tPdf = (x, nu) => Math.exp(lgamma((nu + 1) / 2) - lgamma(nu / 2) - 0.5 * Math.log(nu * Math.PI) - (nu + 1) / 2 * Math.log(1 + x * x / nu));
+function bisect(f, lo, hi) { for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; } return (lo + hi) / 2; }
+const normQ = p => bisect(x => normCdf(x) - p, -12, 12);
+const tQ = (p, nu) => bisect(x => tCdf(x, nu) - p, 0, 1e5);
+function riskN(sg, a) { const z = normQ(a); return { v: z * sg, e: sg * normPdf(z) / (1 - a) }; }
+function riskT(sg, nu, a) { const s = sg * Math.sqrt((nu - 2) / nu), q = tQ(a, nu); return { v: s * q, e: s * tPdf(q, nu) / (1 - a) * (nu + q * q) / (nu - 1) }; }
+const VOLS = [0.010, 0.013, 0.018, 0.022], WT = [0.35, 0.25, 0.25, 0.15], CR = [[1, .5, .3, .2], [.5, 1, .4, .3], [.3, .4, 1, .6], [.2, .3, .6, 1]];
+const COV = CR.map((r, i) => r.map((c, j) => c * VOLS[i] * VOLS[j]));
+function chol(A) { const n = A.length, L = A.map(() => new Array(n).fill(0)); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let s = A[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; L[i][j] = i === j ? Math.sqrt(s) : s / L[j][j]; } return L; }
+const LCH = chol(COV), SIGP = Math.sqrt(WT.reduce((s, wi, i) => s + WT.reduce((t, wj, j) => t + wi * wj * COV[i][j], 0), 0));
+function main() {
+  const el = id => document.getElementById(id), num = id => Number(el(id).value);
+  function showA() {
+    const V = num("pv"), sg = num("sd") / 100, nu = Math.max(2.2, num("nu")), a = num("cl") / 100, x = num("xl") / 100, n = riskN(sg, a), t = riskT(sg, nu, a), sc = sg * Math.sqrt((nu - 2) / nu);
+    const pn = 1 - normCdf(x / sg), pt = 1 - tCdf(x / sc, nu), n999 = riskN(sg, 0.999), t999 = riskT(sg, nu, 0.999);
+    boxOut({ "VaR normal": V * n.v, "VaR Student-t": V * t.v, "VaR ratio t / normal": t.v / n.v, "ES normal": V * n.e, "ES Student-t": V * t.e, "ES ratio t / normal": t.e / n.e,
+      "99.9% VaR normal": V * n999.v, "99.9% VaR Student-t": V * t999.v, "P(loss above the check) normal": pn, "P(loss above the check) t": pt, "days between such losses: normal": 1 / pn, "days between such losses: t": 1 / pt }, "aOut");
+    const lo = -4.5 * sg, hi = 6.5 * sg, xs = linspace(-4 * sg, 6 * sg, 300);
+    drawChart(el("aChart"), { title: "Density of the one-day loss (VaR marked)", xlabel: "loss", ylabel: "density", xrange: [-4 * sg, 6 * sg], series: [
+      { kind: "line", xs, ys: xs.map(u => normPdf(u, 0, sg)), color: "var(--highlight)", label: "normal" }, { kind: "line", xs, ys: xs.map(u => tPdf(u / sc, nu) / sc), color: "var(--sim)", label: "Student-t" },
+      { kind: "line", xs: [n.v, n.v], ys: [0, normPdf(0, 0, sg) * 0.3], color: "var(--highlight)" }, { kind: "line", xs: [t.v, t.v], ys: [0, normPdf(0, 0, sg) * 0.3], color: "var(--sim)" }] });
+    const al = linspace(0.9, 0.9995, 80);
+    drawChart(el("bChart"), { title: "Ratio t / normal by confidence level", xlabel: "confidence level", ylabel: "ratio (y axis starts at 0)", xrange: [0.9, 0.9995], series: [
+      { kind: "line", xs: al, ys: al.map(q => riskT(sg, nu, q).v / riskN(sg, q).v), color: "var(--sim)", label: "VaR" }, { kind: "line", xs: al, ys: al.map(q => riskT(sg, nu, q).e / riskN(sg, q).e), color: "var(--main)", label: "ES" }] });
+  }
+  ["pv", "sd", "nu", "cl", "xl"].forEach(i => el(i).addEventListener("change", () => { showA(); showP(false); })); showA();
+
+  function showP(simulate) {
+    const V = num("pv"), nu = Math.max(2.2, num("nu")), a = num("cl") / 100, rt = riskT(SIGP, nu, a), rn = riskN(SIGP, a), sd_i = WT.map((w, i) => w * VOLS[i]), sum_sd = sd_i.reduce((s, v) => s + v, 0);
+    const kt = riskT(1, nu, a).v, ev = { "portfolio daily SD": V * SIGP, "sum of position SDs": V * sum_sd, "diversification benefit": 1 - SIGP / sum_sd, "VaR portfolio t": V * rt.v, "sum of stand-alone VaRs (t)": V * kt * sum_sd,
+      "benefit in VaR terms": 1 - rt.v / (kt * sum_sd), "VaR portfolio normal": V * rn.v, "ES portfolio t": V * rt.e, "ES portfolio normal": V * rn.e };
+    if (simulate) {
+      const N = 400000, qn = normQ(0.01), c34 = CR[2][3]; let both = 0, bothN = 0; const r3 = new Float64Array(N), r4 = new Float64Array(N), n3 = new Float64Array(N), n4 = new Float64Array(N);
+      for (let i = 0; i < N; i++) { const z = [gauss(), gauss(), gauss(), gauss()], y = LCH.map(row => row.reduce((s, c, j) => s + c * z[j], 0)); const m = Math.sqrt((nu - 2) / nu) * Math.sqrt(nu / gamRnd(nu / 2, 2));
+        r3[i] = y[2] * m; r4[i] = y[3] * m; n3[i] = y[2]; n4[i] = y[3]; }
+      const q3 = quantileOf(r3, 0.01), q4 = quantileOf(r4, 0.01), m3 = quantileOf(n3, 0.01), m4 = quantileOf(n4, 0.01);
+      for (let i = 0; i < N; i++) { if (r3[i] < q3 && r4[i] < q4) both++; if (n3[i] < m3 && n4[i] < m4) bothN++; }
+      ev["joint crash of assets 3 and 4: independent"] = 1e-4; ev["joint crash: normal (simulated)"] = bothN / N; ev["joint crash: t (simulated)"] = both / N; ev["P(asset 4 crashes | asset 3 crashed): normal"] = bothN / N / 0.01; ev["P(asset 4 crashes | asset 3 crashed): t"] = both / N / 0.01;
+      const lam = 2 * tCdf(-Math.sqrt((nu + 1) * (1 - c34) / (1 + c34)), nu + 1); ev["tail dependence coefficient of the t (assets 3, 4)"] = lam;
+      drawChart(el("pChart"), { title: "Assets 3 and 4: 3,000 simulated days (t)", xlabel: "asset 3 return", ylabel: "asset 4 return (axis shifted by +0.2)", xrange: [-0.15, 0.15], series: [
+        { kind: "points", xs: Array.from(r3).slice(0, 3000), ys: Array.from(r4).slice(0, 3000).map(v => v + 0.2), color: "var(--sim)" }, { kind: "line", xs: [q3, q3], ys: [0.02, 0.38], color: "var(--highlight)" }, { kind: "line", xs: [-0.15, 0.15], ys: [q4 + 0.2, q4 + 0.2], color: "var(--highlight)" }] });
+    }
+    boxOut(ev, "pOut");
+  }
+  el("gop").addEventListener("click", () => showP(true)); showP(false); setTimeout(() => showP(true), 150);
+
+  function windows() {
+    const n = Number(el("nw").value), nu = Math.max(2.2, num("nu")), a = num("cl") / 100, V = num("pv"), s = SIGP * Math.sqrt((nu - 2) / nu), q = tQ(a, nu), tv = V * s * q, p = 1 - a;
+    const f = tPdf(q, nu) / s, seTh = V * Math.sqrt(p * (1 - p) / n) / f, est = [];
+    for (let w = 0; w < 1000; w++) { const l = new Float64Array(n); for (let i = 0; i < n; i++) l[i] = s * gauss() / Math.sqrt(gamRnd(nu / 2, 2) / nu); est.push(V * quantileOf(l, a)); }
+    const mo = momentsOf(est), nNeed = Math.pow(V * Math.sqrt(p * (1 - p)) / f / (0.1 * tv), 2);
+    boxOut({ "true VaR (t model)": tv, "SE of the estimate: theory": seTh, "SE of the estimate: simulated": mo.sd, "relative SE: theory": seTh / tv, "mean of the estimates": mo.mean, "5% quantile of the estimates": quantileOf(est, 0.05), "95% quantile of the estimates": quantileOf(est, 0.95), "share of estimates below the truth": est.filter(v => v < tv).length / 1000, "days for a 10% relative SE": nNeed }, "wOut");
+    const h = histo(est, tv * 0.4, tv * 1.8, 40);
+    drawChart(el("wChart"), { title: "Historical VaR estimates from " + n + " days (1,000 windows)", xlabel: "estimated VaR", ylabel: "share of windows", xrange: [tv * 0.4, tv * 1.8], series: [{ kind: "bar", xs: h.xs, ys: h.ys, color: "var(--sim)", width: h.w * 0.9, opacity: 0.6 }, { kind: "line", xs: [tv, tv], ys: [0, Math.max(...h.ys)], color: "var(--highlight)", label: "true VaR" }] });
+  }
+  el("gow").addEventListener("click", windows); el("nw").addEventListener("change", windows); setTimeout(windows, 60);
+
+  function kupiec(x, n, p) { const ll = q => (n - x) * Math.log(1 - q) + (x > 0 ? x * Math.log(q) : 0), ph = x > 0 && x < n ? x / n : (x === 0 ? 1e-12 : 1 - 1e-12), lr = -2 * (ll(p) - ll(ph)); return 2 * (1 - normCdf(Math.sqrt(Math.max(lr, 0)))); }
+  function christ(v) { let n00 = 0, n01 = 0, n10 = 0, n11 = 0; for (let i = 1; i < v.length; i++) { if (!v[i - 1]) { v[i] ? n01++ : n00++; } else { v[i] ? n11++ : n10++; } }
+    const pi01 = n01 / Math.max(n00 + n01, 1), pi11 = n11 / Math.max(n10 + n11, 1), pi = (n01 + n11) / (n00 + n01 + n10 + n11), xl = (c, q) => c > 0 && q > 0 ? c * Math.log(q) : 0;
+    const l1 = xl(n00, 1 - pi01) + xl(n01, pi01) + xl(n10, 1 - pi11) + xl(n11, pi11), l0 = xl(n00 + n10, 1 - pi) + xl(n01 + n11, pi), lr = -2 * (l0 - l1); return 2 * (1 - normCdf(Math.sqrt(Math.max(lr, 0)))); }
+  function backtest() {
+    const T = 2000, W = 250, A = 0.08, B = 0.90, om = SIGP * SIGP * (1 - A - B), r = new Float64Array(T); let s2 = SIGP * SIGP;
+    for (let t = 0; t < T; t++) { const z = gauss() / Math.sqrt(gamRnd(2.5, 2) / 5) * Math.sqrt(3 / 5); r[t] = Math.sqrt(s2) * z; s2 = om + A * r[t] * r[t] + B * s2; }
+    const qN = normQ(0.99), qT = tQ(0.99, 5) * Math.sqrt(3 / 5), viol = { normal: [], historical: [], "ewma-t": [] }, lines = { normal: [], historical: [], "ewma-t": [] };
+    let e2 = 0; for (let i = 0; i < W; i++) e2 += r[i] * r[i]; e2 /= W;
+    for (let t = 1; t < T; t++) { e2 = 0.94 * e2 + 0.06 * r[t - 1] * r[t - 1];
+      if (t >= W) { const win = r.slice(t - W, t); let sq = 0; for (const v of win) sq += v * v; const vN = qN * Math.sqrt(sq / W), vH = quantileOf(win.map(v => -v), 0.99), vE = qT * Math.sqrt(e2), loss = -r[t];
+        viol.normal.push(loss > vN ? 1 : 0); viol.historical.push(loss > vH ? 1 : 0); viol["ewma-t"].push(loss > vE ? 1 : 0); lines.normal.push(vN); lines["ewma-t"].push(vE); lines.historical.push(vH); } }
+    const out = { "test days": viol.normal.length, "expected violations (1%)": 0.01 * viol.normal.length, "binomial 95% range": "10 to 26 (for 1,750 days)" };
+    for (const m of Object.keys(viol)) { const x = viol[m].reduce((s, v) => s + v, 0); out[m + ": violations"] = x; out[m + ": Kupiec p-value"] = kupiec(x, viol[m].length, 0.01); out[m + ": independence p-value"] = christ(viol[m]); }
+    boxOut(out, "bOut");
+    const a0 = 700, a1 = 1100, ts = []; for (let t = a0; t < a1; t++) ts.push(t + W);
+    drawChart(el("btChart"), { title: "400 days: loss, normal VaR and EWMA-t VaR (violations as dots)", xlabel: "day", ylabel: "loss (share)", xrange: [a0 + W, a1 + W], series: [
+      { kind: "line", xs: ts, ys: ts.map(t => Math.max(0, -r[t])), color: "var(--neutral)", label: "loss (gains shown as 0)" }, { kind: "line", xs: ts, ys: lines.normal.slice(a0, a1), color: "var(--sim)", label: "normal VaR" }, { kind: "line", xs: ts, ys: lines["ewma-t"].slice(a0, a1), color: "var(--highlight)", label: "EWMA-t VaR" },
+      { kind: "points", xs: ts.filter((t, i) => viol["ewma-t"][a0 + i]), ys: ts.filter((t, i) => viol["ewma-t"][a0 + i]).map(t => -r[t]), color: "var(--main)", label: "EWMA-t violation" }] });
+  }
+  el("gob").addEventListener("click", backtest); setTimeout(backtest, 100);
+
+  const als = [0.90, 0.95, 0.975, 0.99, 0.995, 0.999, 0.9995], nus = [3, 3.5, 4, 5, 6, 8, 12, 20, 50];
+  const Z = nus.map(nu => als.map(a => riskT(1, nu, a).e / riskN(1, a).e));
+  loadPlotlyThen(() => Plotly.newPlot("plot3d", [{ type: "surface", x: als, y: nus.map(n => Math.log10(n)), z: Z, colorscale: "Viridis", showscale: false }],
+    { margin: { l: 0, r: 0, t: 30, b: 0 }, title: { text: "ES (t) / ES (normal)" }, scene: { xaxis: { title: "confidence level" }, yaxis: { title: "log10 degrees of freedom" }, zaxis: { title: "ES ratio" } } }, { responsive: true }));
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  main();
+  if (window.renderMathInElement) { renderMathInElement(document.body, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }] }); }
+});
+</script>
+</body>
+</html>

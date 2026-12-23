@@ -1,0 +1,5 @@
+* text=auto
+*.ipynb linguist-documentation
+*.html linguist-detectable=false
+*.png binary
+*.zip binary

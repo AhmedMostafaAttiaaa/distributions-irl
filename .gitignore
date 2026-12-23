@@ -11,3 +11,7 @@ plan.md
 .claude/
 SUMMARY.md
 GIT_NOTES.md
+.vscode/
+.idea/
+*.zip
+Thumbs.db

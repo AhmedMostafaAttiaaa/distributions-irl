@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this book, please cite it as below."
+title: "Probability Distributions Study Book"
+type: software
+authors:
+  - alias: "AhmedMostafaAttiaaa"
+repository-code: "https://github.com/AhmedMostafaAttiaaa/distributions-irl"
+license: MIT
+abstract: "A self-study course on probability distributions and how they are used in statistics, data science, ML and AI, with 111 notebooks and interactive pages."
+keywords:
+  - probability
+  - statistics
+  - data science
+  - machine learning
